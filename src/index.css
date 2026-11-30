@@ -1,0 +1,15 @@
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@200..1000&display=swap');
+@import "tailwindcss";
+@import "@heroui/styles";
+
+
+@theme {
+    --color-main: #00298D;
+    --font-main: "Cairo" , sans-serif;
+}
+
+@layer utilities {
+    .row {
+        @apply grid grid-cols-12;
+    }
+}
