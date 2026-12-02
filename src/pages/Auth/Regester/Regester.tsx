@@ -5,13 +5,13 @@ export default function Regester() {
 
   const {register , handleSubmit , control} = useForm({
     defaultValues: {
-  name: "",
-  username: "",
-  email: "",
-  dateOfBirth: "",
-  gender: "",
-  password: "",
-  rePassword: ""
+    name: "",
+    username: "",
+    email: "",
+    dateOfBirth: "",
+    gender: "",
+    password: "",
+    rePassword: ""
 }
   })
 
@@ -31,31 +31,37 @@ export default function Regester() {
         <Input {...register("name")}  aria-label="Name" autoComplete="name" fullWidth placeholder="Full name" />
         <Input {...register("username")} aria-label="User name" autoComplete="username" fullWidth placeholder="User name" />
         <Input {...register("email")} aria-label="Email" type="email" autoComplete="email" fullWidth placeholder="Email address" />
-        <Controller 
-        name='gender'
-        control={control}
-        render={({field})=> {
-          return <>
-          <Select {...field} aria-label="Gender" fullWidth placeholder="Select gender">
-      <Select.Trigger>
-        <Select.Value />
-        <Select.Indicator />
-      </Select.Trigger>
-      <Select.Popover>
-        <ListBox>
-          <ListBox.Item id="florida" textValue="Florida">
-            Male
-            <ListBox.ItemIndicator />
-          </ListBox.Item>
-          <ListBox.Item id="delaware" textValue="Delaware">
-            Female
-            <ListBox.ItemIndicator />
-          </ListBox.Item>
-        </ListBox>
-      </Select.Popover>
-        </Select>
-          </>
-        }}
+        <Controller
+          name="gender"
+          control={control}
+          render={({ field }) => (
+            <Select
+              value={field.value}
+              onChange={field.onChange}
+              aria-label="Gender"
+              fullWidth
+              placeholder="Select gender"
+            >
+              <Select.Trigger>
+                <Select.Value />
+                <Select.Indicator />
+              </Select.Trigger>
+
+              <Select.Popover>
+                <ListBox>
+                  <ListBox.Item id="Male" textValue="Male">
+                    Male
+                    <ListBox.ItemIndicator />
+                  </ListBox.Item>
+
+                  <ListBox.Item id="Female" textValue="Female">
+                    Female
+                    <ListBox.ItemIndicator />
+                  </ListBox.Item>
+                </ListBox>
+              </Select.Popover>
+            </Select>
+          )}
         />
         <Input {...register("dateOfBirth")} aria-label="Date" type="date" fullWidth />
         <Input {...register("password")} aria-label="Password" autoComplete="new-password" type="password" fullWidth placeholder="Password" />

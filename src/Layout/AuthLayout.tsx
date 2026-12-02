@@ -2,7 +2,7 @@ import { Outlet } from "react-router";
 import AuthIntro from "../components/AuthIntro/AuthIntro";
 
 export default function AuthLayout() {
-  return (
+    return (
     <>
         <main className="min-h-screen flex items-center justify-center bg-gray-100">
     <div className="container mx-auto">
