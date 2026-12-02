@@ -22,12 +22,13 @@ export default function Regester() {
   
   return (
     <>
-    <div className="bg-gray-50 p-5 rounded-2xl space-y-5">
+    <div className="w-full rounded-2xl bg-gray-50 p-4 shadow-sm sm:p-6 lg:p-5 xl:p-6">
+      <div className="space-y-5">
       <div className="register-header">
-        <h2 className="text-3xl font-bold">Creat new account</h2>
-        <p className="text-lg text-gray-400">It is quick and easy.</p>
+        <h2 className="text-2xl font-bold sm:text-3xl">Creat new account</h2>
+        <p className="mt-1 text-base text-gray-400 sm:text-lg">It is quick and easy.</p>
       </div>
-      <form className="space-y-5" onSubmit={handleSubmit(submitData)}>
+      <form className="mt-5 space-y-3 sm:space-y-4" onSubmit={handleSubmit(submitData)}>
         <Input {...register("name")}  aria-label="Name" autoComplete="name" fullWidth placeholder="Full name" />
         <Input {...register("username")} aria-label="User name" autoComplete="username" fullWidth placeholder="User name" />
         <Input {...register("email")} aria-label="Email" type="email" autoComplete="email" fullWidth placeholder="Email address" />
@@ -68,6 +69,7 @@ export default function Regester() {
         <Input {...register("rePassword")} aria-label="ConfirmPassword" autoComplete="new-password"  type="password" fullWidth placeholder="Confirm password" />
         <Button type="submit" fullWidth className={"bg-main rounded-xl font-bold"}>Creat New Account</Button>
       </form>
+      </div>
     </div>
     </>
   )
