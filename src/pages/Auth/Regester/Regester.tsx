@@ -5,9 +5,10 @@ import { registerSchema, type registerSchemaType } from "../../../schemas/auth.s
 import { registerUser } from "../../../services/auth.services";
 import { isAxiosError } from "axios";
 import { toast } from "react-toastify";
+import { useNavigate } from "react-router";
 export default function Regester() {
 
-
+  const navigate = useNavigate();
   const {register , handleSubmit , control, formState:{errors,isSubmitting} } = useForm({
     resolver: zodResolver(registerSchema),
     mode: "all",
@@ -30,6 +31,10 @@ async function submitData(formData: registerSchemaType) {
       response.data.message || "Registration successful!"
     );
 
+    setTimeout(()=> {
+      navigate("/auth/login");
+
+    },2500)
   } catch (error) {
     if (isAxiosError(error)) {
       toast.error(

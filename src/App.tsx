@@ -3,10 +3,10 @@ import Login from "./pages/Auth/Login/Login"
 import Regester from "./pages/Auth/Regester/Regester"
 import NewsFeed from "./pages/NewsFeed/NewsFeed"
 import Profile from "./pages/Profile/Profile"
-import Natfication from "./pages/Natfication/Natfication"
 import NotFound from "./pages/NotFound/NotFound"
 import Mainlayout from "./Layout/MainLayout"
 import AuthLayout from "./Layout/AuthLayout"
+import Notifications from "./pages/Notifications/notifications"
 
 function App() {
 
@@ -23,7 +23,7 @@ function App() {
       { index: true , element: <Navigate to={"/home"} /> },
       {path: "/home" , element:<NewsFeed />},
       {path: "/profile" , element:<Profile />},
-      {path: "/natfication" , element:<Natfication />}
+      {path: "/notifications" , element:<Notifications />}
   ]},
       {path: "*" , element:<NotFound />}
   ])
