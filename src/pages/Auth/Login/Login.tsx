@@ -29,7 +29,7 @@ async function submitData(formData: loginSchemaType) {
     setTimeout(() => {
           navigate("/home")
 
-    },2000)
+    },2500)
     localStorage.setItem("userToken", response.data.data.token);   
   } catch (error) {
     if (isAxiosError(error)) {

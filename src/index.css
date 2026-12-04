@@ -3,6 +3,12 @@
 @import "@heroui/styles";
 
 
+@layer base {
+    body {
+        @apply font-main bg-gray-200
+    }
+}
+
 @theme {
     --color-main: #00298D;
     --font-main: "Cairo" , sans-serif;
@@ -13,3 +19,4 @@
         @apply grid grid-cols-12;
     }
 }
+

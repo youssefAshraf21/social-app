@@ -1,4 +1,4 @@
-import { createBrowserRouter, RouterProvider } from "react-router"
+import { createBrowserRouter, Navigate, RouterProvider } from "react-router"
 import Login from "./pages/Auth/Login/Login"
 import Regester from "./pages/Auth/Regester/Regester"
 import NewsFeed from "./pages/NewsFeed/NewsFeed"
@@ -14,11 +14,13 @@ function App() {
   const router = createBrowserRouter([
 
     {path:"/auth", element: <AuthLayout />, children:[
+      {index: true , element:<Navigate to={"login"} />},
       {path: "login" , element:<Login />},
       {path: "register" , element:<Regester />},
     ]},
 
     {path:"", element: <Mainlayout />, children:[
+      { index: true , element: <Navigate to={"/home"} /> },
       {path: "/home" , element:<NewsFeed />},
       {path: "/profile" , element:<Profile />},
       {path: "/natfication" , element:<Natfication />}
@@ -27,9 +29,7 @@ function App() {
   ])
   return (
     <>
-      <div className="font-main">
         <RouterProvider router={router} />
-      </div>
     </>
   )
 }
