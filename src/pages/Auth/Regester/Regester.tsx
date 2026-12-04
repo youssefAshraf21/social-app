@@ -1,11 +1,14 @@
-import {Button, FieldError, Input, ListBox, Select, TextField} from "@heroui/react";
+import {Button, FieldError, Input, ListBox, Select, Spinner, TextField} from "@heroui/react";
 import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod"
-import { registerSchema } from "../../../schemas/auth.schema";
-
+import { registerSchema, type registerSchemaType } from "../../../schemas/auth.schema";
+import { registerUser } from "../../../services/auth.services";
+import { isAxiosError } from "axios";
+import { toast } from "react-toastify";
 export default function Regester() {
 
-  const {register , handleSubmit , control, formState:{errors}} = useForm({
+
+  const {register , handleSubmit , control, formState:{errors,isSubmitting} } = useForm({
     resolver: zodResolver(registerSchema),
     mode: "all",
     defaultValues: {
@@ -19,10 +22,24 @@ export default function Regester() {
 }
   })
 
-  function submitData(formData: any) {
-    console.log(formData)
-  }
+async function submitData(formData: registerSchemaType) {
+  try {
+    const response = await registerUser(formData);
 
+    toast.success(
+      response.data.message || "Registration successful!"
+    );
+
+  } catch (error) {
+    if (isAxiosError(error)) {
+      toast.error(
+        error.response?.data?.message || "Registration failed!"
+      );
+    } else {
+      toast.error("Something went wrong!");
+    }
+  }
+}
   
   return (
     <>
@@ -34,22 +51,22 @@ export default function Regester() {
       </div>
       <form className="mt-5 space-y-3 sm:space-y-4" onSubmit={handleSubmit(submitData)}>
 
-        <TextField isInvalid={!!errors.name}>
-          <Input {...register("name")} aria-label="Name" autoComplete="name" fullWidth placeholder="Full name" />
+        <TextField isInvalid={!!errors.name} aria-label="Name">
+          <Input {...register("name")} autoComplete="name" fullWidth placeholder="Full name" />
           <FieldError>{errors.name?.message}</FieldError>
         </TextField>
 
-        <TextField isInvalid={!!errors.username}>
-          <Input {...register("username")} aria-label="Username" autoComplete="username" fullWidth placeholder="Username" />
+        <TextField isInvalid={!!errors.username} aria-label="Username">
+          <Input {...register("username")}autoComplete="username" fullWidth placeholder="Username" />
           <FieldError>{errors.username?.message}</FieldError>
         </TextField>
 
-        <TextField isInvalid={!!errors.email}>
-          <Input {...register("email")} aria-label="Email" type="email" autoComplete="email" fullWidth placeholder="Email address" />
+        <TextField isInvalid={!!errors.email} aria-label="Email">
+          <Input {...register("email")}  type="email" autoComplete="email" fullWidth placeholder="Email address" />
           <FieldError>{errors.email?.message}</FieldError>
         </TextField>
 
-        <TextField isInvalid={!!errors.gender}>
+        <TextField isInvalid={!!errors.gender} aria-label="Gender">
           <Controller
             name="gender"
             control={control}
@@ -67,12 +84,12 @@ export default function Regester() {
 
                 <Select.Popover>
                   <ListBox>
-                    <ListBox.Item id="Male" textValue="Male">
+                    <ListBox.Item id="male" textValue="Male">
                       Male
                       <ListBox.ItemIndicator />
                     </ListBox.Item>
 
-                    <ListBox.Item id="Female" textValue="Female">
+                    <ListBox.Item id="female" textValue="Female">
                       Female
                       <ListBox.ItemIndicator />
                     </ListBox.Item>
@@ -84,23 +101,23 @@ export default function Regester() {
           <FieldError>{errors.gender?.message}</FieldError>
         </TextField>
 
-        <TextField isInvalid={!!errors.dateOfBirth}>
-          <Input {...register("dateOfBirth")} aria-label="Date of birth" type="date" fullWidth />
+        <TextField isInvalid={!!errors.dateOfBirth} aria-label="Date of birth">
+          <Input {...register("dateOfBirth")}  type="date" fullWidth />
           <FieldError>{errors.dateOfBirth?.message}</FieldError>
         </TextField>
 
-        <TextField isInvalid={!!errors.password}>
-          <Input {...register("password")} aria-label="Password" autoComplete="new-password" type="password" fullWidth placeholder="Password" />
+        <TextField isInvalid={!!errors.password} aria-label="Password">
+          <Input {...register("password")}  autoComplete="new-password" type="password" fullWidth placeholder="Password" />
           <FieldError>{errors.password?.message}</FieldError>
         </TextField>
 
-        <TextField isInvalid={!!errors.rePassword}>
-          <Input {...register("rePassword")} aria-label="Confirm password" autoComplete="new-password" type="password" fullWidth placeholder="Confirm password" />
+        <TextField isInvalid={!!errors.rePassword} aria-label="Confirm password">
+          <Input {...register("rePassword")}  autoComplete="new-password" type="password" fullWidth placeholder="Confirm password" />
           <FieldError>{errors.rePassword?.message}</FieldError>
         </TextField>
 
         <Button type="submit" fullWidth className="bg-main rounded-xl font-bold">
-          Create New Account
+          {isSubmitting ? <Spinner /> : "Create account"}
         </Button>
 
       </form>
