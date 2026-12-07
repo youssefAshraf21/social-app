@@ -1,6 +1,5 @@
-import { Button } from "@heroui/react";
-import { GrDocumentText } from "react-icons/gr";
 import Sidebar from "../../components/Sidebar/Sidebar";
+import SuggestedSidebar from "../../components/SuggestedSidebar/SuggestedSidebar";
 
 export default function NewsFeed() {
   return (
@@ -10,12 +9,12 @@ export default function NewsFeed() {
 
         <Sidebar />
 
-          <div className="col-span-8 bg-blue-500 p-4">
+          <div className="col-span-7 bg-blue-500 p-4">
             second
           </div>
 
-          <div className="col-span-2 bg-green-500 p-4">
-            third
+          <div className="col-span-3 py-3">
+            <SuggestedSidebar />
           </div>
 
         </div>

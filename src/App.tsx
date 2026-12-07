@@ -6,7 +6,7 @@ import Profile from "./pages/Profile/Profile"
 import NotFound from "./pages/NotFound/NotFound"
 import Mainlayout from "./Layout/MainLayout"
 import AuthLayout from "./Layout/AuthLayout"
-import Notifications from "./pages/Notifications/notifications"
+import Notifications from "./pages/Notifications/Notifications"
 
 function App() {
 
