@@ -6,6 +6,10 @@ import { useNavigate } from "react-router";
 
 export default function Navbar() {
 
+    function logoutUser() {
+ 
+    }
+
     const navigate = useNavigate();
 
   return (
@@ -63,7 +67,7 @@ export default function Navbar() {
                         </div>
                     </Button>
                     <Dropdown.Popover>
-                        <Dropdown.Menu onAction={(key) => console.log(`Selected: ${key}`)}>
+                        <Dropdown.Menu>
                         <Dropdown.Item id="new-file" textValue="New file">
                             <Label className="flex items-center gap-2">
                                 <IoPersonOutline size={18}/>
@@ -76,9 +80,8 @@ export default function Navbar() {
                                 settings
                             </Label>
                         </Dropdown.Item>
-                        <Dropdown.Item id="delete-file" textValue="Delete file" variant="danger">
+                        <Dropdown.Item onClick={()=>{logoutUser()}} id="delete-file" textValue="Delete file" variant="danger">
                             <Label>
-
                                 Logout
                             </Label>
                         </Dropdown.Item>

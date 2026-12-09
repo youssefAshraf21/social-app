@@ -7,19 +7,19 @@ import NotFound from "./pages/NotFound/NotFound"
 import Mainlayout from "./Layout/MainLayout"
 import AuthLayout from "./Layout/AuthLayout"
 import Notifications from "./pages/Notifications/Notifications"
-
+import AppProtectedRoutes from "./ProtectedRoutes/AppProtectedRoutes"
 function App() {
 
 
   const router = createBrowserRouter([
 
-    {path:"/auth", element: <AuthLayout />, children:[
+    {path:"/auth", element: <AppProtectedRoutes> <AuthLayout /> </AppProtectedRoutes> , children:[
       {index: true , element:<Navigate to={"login"} />},
       {path: "login" , element:<Login />},
       {path: "register" , element:<Regester />},
     ]},
 
-    {path:"", element: <Mainlayout />, children:[
+    {path:"", element: <AppProtectedRoutes> <Mainlayout /> </AppProtectedRoutes> , children:[
       { index: true , element: <Navigate to={"/home"} /> },
       {path: "/home" , element:<NewsFeed />},
       {path: "/profile" , element:<Profile />},
