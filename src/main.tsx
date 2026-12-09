@@ -4,11 +4,12 @@ import App from './App.tsx'
 
 import { Bounce, ToastContainer } from 'react-toastify'
 import 'react-toastify/dist/ReactToastify.css'
+import AuthContextProvider from './context/AuthContext.tsx'
 
     createRoot(document.getElementById('root')!).render(
     <>
-        <App />
-
+        <AuthContextProvider>
+            <App />
         <ToastContainer
         position="top-center"
         autoClose={2000}
@@ -17,5 +18,6 @@ import 'react-toastify/dist/ReactToastify.css'
         pauseOnHover
         draggable
         />
+        </AuthContextProvider>
     </>
     )

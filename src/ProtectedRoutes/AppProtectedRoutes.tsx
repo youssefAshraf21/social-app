@@ -1,9 +1,9 @@
-import { useEffect, useState, type ReactNode } from "react";
+import { useContext, useEffect } from "react";
 import { useNavigate } from "react-router";
+import { tokenContext } from "../context/AuthContext";
 
-export default function AppProtectedRoutes({children} : {children : ReactNode}) {
-
-    const [token , setToken] = useState<string | null>(localStorage.getItem("userToken"))
+export default function AppProtectedRoutes({children} : {children : React.ReactNode}) {
+  const {token} = useContext(tokenContext)
     const navigate = useNavigate()
 
 

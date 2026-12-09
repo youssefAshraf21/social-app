@@ -3,14 +3,21 @@ import logo from "../../assets/linkedin.png"
 import profileImage from "../../assets/profile.png"
 import { IoHomeOutline, IoMenuOutline, IoNotificationsOutline, IoPersonOutline, IoSettings } from "react-icons/io5";
 import { useNavigate } from "react-router";
+import { useContext } from "react";
+import { tokenContext } from "../../context/AuthContext";
 
 export default function Navbar() {
 
+    const {setToken} = useContext(tokenContext)
+    const navigate = useNavigate();
+
+
     function logoutUser() {
- 
+        localStorage.removeItem("userToken")
+        setToken(null)
+        navigate("/auth/login")
     }
 
-    const navigate = useNavigate();
 
   return (
     <>
