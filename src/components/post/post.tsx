@@ -1,21 +1,32 @@
-export default function PostCard() {
+import type { Post } from "../../types/newsfeed";
+
+type Props = {
+    post: Post;
+};
+
+
+export default function PostCard({ post }: Props) {
   return (
-    <article className="w-full overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm">
+    <article className="w-full overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm mb-5">
       {/* 1. Header */}
       <header className="flex items-center gap-3 p-4">
         <img
-          src="https://via.placeholder.com/80"
-          alt="User avatar"
+          src={post.user.photo}
+          alt={post.user.name}
           className="h-11 w-11 rounded-full object-cover"
         />
         <div className="min-w-0">
           <h3 className="truncate text-sm font-semibold text-gray-900">
-            Youssef Ashraf
+            {post.user.name}
           </h3>
           <div className="flex items-center gap-1.5 text-xs text-gray-500">
-            <span>@youssef</span>
+            <span>{post.user.username}</span>
             <span>•</span>
-            <time>2h ago</time>
+            <time>{new Date(post.createdAt).toLocaleDateString("en-US", {
+              month: "short",
+              day: "numeric",
+              year: "numeric"
+            })}</time>
             <span>•</span>
             <span className="flex items-center gap-1">
               {/* Globe icon */}
@@ -32,7 +43,7 @@ export default function PostCard() {
                 <circle cx="12" cy="12" r="10" />
                 <path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20" />
               </svg>
-              Public
+              {post.privacy}
             </span>
           </div>
         </div>
@@ -40,22 +51,24 @@ export default function PostCard() {
 
       {/* 2. Post text */}
       <p className="px-4 pb-3 text-sm leading-relaxed text-gray-800">
-        Just shipped my first post card component. Feedback is welcome!
+        {post.body}
       </p>
 
       {/* 3. Post image */}
+      {post.image && 
       <img
-        src="https://via.placeholder.com/800x500"
+        src={post.image}
         alt="Post attachment"
         className="max-h-120 w-full object-cover"
       />
+      }
 
       {/* 4. Counters */}
       <div className="flex items-center justify-between px-4 py-2 text-xs text-gray-500">
-        <span>24 likes</span>
+        <span>{post.likesCount} likes</span>
         <span className="flex gap-3">
-          <span>5 comments</span>
-          <span>2 shares</span>
+          <span>{post.commentsCount} comments</span>
+          <span>{post.sharesCount} shares</span>
         </span>
       </div>
 
@@ -85,25 +98,27 @@ export default function PostCard() {
       </div>
 
       {/* 6. Top comment */}
-      <section className="border-t border-gray-200 bg-gray-50 px-4 py-3">
+      {post.topComment && 
+        <section className="border-t border-gray-200 bg-gray-50 px-4 py-3">
         <div className="flex items-start gap-2.5">
           <img
-            src="https://via.placeholder.com/64"
+            src={post.topComment?.commentCreator.photo}
             alt="Commenter avatar"
             className="h-8 w-8 rounded-full object-cover"
           />
           <div className="rounded-2xl bg-gray-100 px-3 py-2">
-            <h4 className="text-xs font-semibold text-gray-900">Sara Mohamed</h4>
+            <h4 className="text-xs font-semibold text-gray-900">{post.topComment?.commentCreator.name}</h4>
             <p className="text-sm text-gray-700">
-              Looks great! The spacing and the buttons are really clean.
+              {post.topComment?.content}
             </p>
           </div>
         </div>
 
-        <button className="mt-3 text-sm font-medium text-gray-600 hover:text-gray-900 hover:underline">
+        <button className="mt-3 text-sm font-medium text-main hover:text-gray-900 hover:underline">
           View all comments
         </button>
       </section>
+      }
     </article>
   );
 }

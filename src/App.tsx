@@ -8,6 +8,7 @@ import Mainlayout from "./Layout/MainLayout"
 import AuthLayout from "./Layout/AuthLayout"
 import Notifications from "./pages/Notifications/Notifications"
 import AppProtectedRoutes from "./ProtectedRoutes/AppProtectedRoutes"
+import Suggestion from "./pages/Suggestion/Suggestion"
 function App() {
 
 
@@ -23,7 +24,8 @@ function App() {
       { index: true , element: <Navigate to={"/home"} /> },
       {path: "/home" , element:<NewsFeed />},
       {path: "/profile" , element:<Profile />},
-      {path: "/notifications" , element:<Notifications />}
+      {path: "/notifications" , element:<Notifications />},
+      {path: "/suggestion", element: <Suggestion />}
   ]},
       {path: "*" , element:<NotFound />}
   ])

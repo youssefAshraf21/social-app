@@ -1,15 +1,17 @@
 import { SearchField } from "@heroui/react";
 import { LiaUserFriendsSolid } from "react-icons/lia";
-import { FollowSugssesion } from "../../services/post.services";
+import { FollowSugssesion } from "../../services/suggsetion.services";
 import { useContext, useEffect, useState } from "react";
 import SuggFrindCard from "../SuggFrindCard/SuggFrindCard";
 import type { Friend } from "../../types/newsfeed";
 import { tokenContext } from "../../context/AuthContext";
+import { useNavigate } from "react-router";
 
 export default function SuggestedSidebar() {
   const { token } = useContext(tokenContext);
 
   const [suggsesion , setSuggsesion] = useState<Friend[]>([])
+  const navigate = useNavigate()
 
 useEffect(()=> {
     async function getSuggestions() {
@@ -23,6 +25,10 @@ useEffect(()=> {
   }
   getSuggestions()
 },[token])
+
+function showMore() {
+  navigate("/suggestion")
+}
 
   return (
     <>
@@ -44,9 +50,16 @@ useEffect(()=> {
                     </SearchField.Group>
                 </SearchField>
             </div>
-              {suggsesion.map((friend) => (
+              {suggsesion.splice(0,5).map((friend) => (
               <SuggFrindCard key={friend._id} friend={friend} />
             ))}
+            <button
+            onClick={()=> {
+              showMore()
+            }}
+            className="w-full rounded-xl bg-gray-100 py-2 text-sm font-semibold text-blue-500 transition-colors duration-300 hover:bg-blue-100">
+              Show more
+            </button>
         </div>
       </div>
     </>
