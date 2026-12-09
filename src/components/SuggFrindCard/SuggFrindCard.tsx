@@ -1,26 +1,26 @@
 import { IoMdPersonAdd } from "react-icons/io";
 
-import img from "../../assets/vite.svg"
 import { Button } from "@heroui/react";
+import type { Friend } from "../../types/newsfeed";
 
 
-export default function SuggFrindCard() {
+export default function SuggFrindCard({friend}: {friend: Friend}) {
   return (
     <>
       <div className="w-full border border-gray-200 p-3 rounded-xl">
                 <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2">
                     <img
-                        src={img}
+                        src={friend.photo}
                         className="w-10 h-10 rounded-full object-cover"
                         alt="User"
                     />
                     <div>
                         <h3 className="font-bold text-sm text-gray-800">
-                        Alaa Ashraf
+                        {friend.name}
                         </h3>
                         <p className="text-xs text-gray-400">
-                        @alaaashraf
+                        {friend.username}
                         </p>
                     </div>
                     </div>
@@ -31,7 +31,7 @@ export default function SuggFrindCard() {
                 </div>
                 <div className="mt-2">
                     <span className="inline-block px-2 py-1 rounded-full bg-gray-100 text-xs text-gray-500">
-                    522 followers
+                    {friend.followersCount} followers
                     </span>
                 </div>
             </div>

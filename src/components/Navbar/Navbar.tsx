@@ -19,9 +19,9 @@ export default function Navbar() {
     }
 
 
-  return (
+return (
     <>
-      <nav className="bg-white shadow-md">
+    <nav className="bg-white shadow-md">
         <div className="container mx-auto flex items-center justify-between py-3 px-3 rounded-lg">
             <div className="nav-logo flex items-center gap-2">
                 <img src={logo} alt="logo" width="40" />
@@ -97,7 +97,7 @@ export default function Navbar() {
                 </Dropdown>
             </div>
         </div>
-      </nav>
+    </nav>
     </>
-  )
+)
 }

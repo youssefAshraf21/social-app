@@ -1,8 +1,29 @@
 import { SearchField } from "@heroui/react";
 import { LiaUserFriendsSolid } from "react-icons/lia";
+import { FollowSugssesion } from "../../services/post.services";
+import { useContext, useEffect, useState } from "react";
 import SuggFrindCard from "../SuggFrindCard/SuggFrindCard";
+import type { Friend } from "../../types/newsfeed";
+import { tokenContext } from "../../context/AuthContext";
 
 export default function SuggestedSidebar() {
+  const { token } = useContext(tokenContext);
+
+  const [suggsesion , setSuggsesion] = useState<Friend[]>([])
+
+useEffect(()=> {
+    async function getSuggestions() {
+    try {
+      const data = await FollowSugssesion(token!)
+      setSuggsesion( data.data.data.suggestions)
+            
+    } catch (error) {
+      console.log(error);
+    }
+  }
+  getSuggestions()
+},[token])
+
   return (
     <>
       <div className="col-span-3 bg-white p-4 rounded-2xl shadow-md space-y-1">
@@ -15,7 +36,7 @@ export default function SuggestedSidebar() {
                 <span className="bg-gray-200 px-2 rounded-full text-gray-500">5</span>
             </div>
             <div>
-                <SearchField name="primary-search" variant="primary">
+                <SearchField name="primary-search" variant="primary" aria-label="search friend">
                     <SearchField.Group className={"bg-gray-100"}>
                     <SearchField.SearchIcon />
                     <SearchField.Input className="w-70 " placeholder="Search Friend..." />
@@ -23,7 +44,9 @@ export default function SuggestedSidebar() {
                     </SearchField.Group>
                 </SearchField>
             </div>
-            <SuggFrindCard />
+              {suggsesion.map((friend) => (
+              <SuggFrindCard key={friend._id} friend={friend} />
+            ))}
         </div>
       </div>
     </>
