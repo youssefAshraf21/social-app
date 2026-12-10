@@ -50,7 +50,7 @@ function showMore() {
                     </SearchField.Group>
                 </SearchField>
             </div>
-              {suggsesion.splice(0,5).map((friend) => (
+              {suggsesion.slice(0,5).map((friend) => (
               <SuggFrindCard key={friend._id} friend={friend} />
             ))}
             <button

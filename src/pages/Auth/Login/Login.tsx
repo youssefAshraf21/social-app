@@ -6,9 +6,12 @@ import { loginUser } from "../../../services/auth.services";
 import { isAxiosError } from "axios";
 import { toast } from "react-toastify";
 import { Link, useNavigate } from "react-router";
+import { useContext } from "react";
+import { tokenContext } from "../../../context/AuthContext";
 export default function Login() {
 
   const navigate = useNavigate();
+  const { setToken } = useContext(tokenContext);
 
   const {register , handleSubmit ,  formState:{errors,isSubmitting} } = useForm({
     resolver: zodResolver(loginSchema),
@@ -30,7 +33,9 @@ async function submitData(formData: loginSchemaType) {
           navigate("/home")
 
     },2500)
-    localStorage.setItem("userToken", response.data.data.token);   
+    const token = response.data.data.token;
+    localStorage.setItem("userToken", token);
+    setToken(token);
   } catch (error) {
     if (isAxiosError(error)) {
       toast.error(

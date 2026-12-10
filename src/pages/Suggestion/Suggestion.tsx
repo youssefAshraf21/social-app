@@ -14,6 +14,8 @@ import { useNavigate } from "react-router";
     const { token } = useContext(tokenContext);
 
     const [suggsesion , setSuggsesion] = useState<Friend[]>([])
+    const [visibleCount, setVisibleCount] = useState(30);
+    const visibleFriends = suggsesion.slice(0, visibleCount);
     const navigate = useNavigate()
 
     useEffect(()=> {
@@ -53,7 +55,7 @@ import { useNavigate } from "react-router";
                 </h1>
                 </div>
                 <span className="rounded-full bg-gray-100 px-2.5 py-0.5 text-xs font-semibold text-gray-500">
-                60
+                {visibleFriends.length}
                 </span>
             </div>
 
@@ -78,10 +80,18 @@ import { useNavigate } from "react-router";
 
             {/* Cards grid: 1 column on mobile, 2 on larger screens */}
             <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
-                    {suggsesion.map((friend) => (
-                    <SuggFrindCard key={friend._id} friend={friend} />
-                    ))}
+                    {suggsesion.slice(0, visibleCount).map((friend) => (
+                <SuggFrindCard key={friend._id} friend={friend} />
+                ))}
             </div>
+            {visibleCount < suggsesion.length && (
+                <button
+                    onClick={() => setVisibleCount(visibleCount + 30)}
+                    className="mt-4 w-full rounded-xl bg-gray-100 py-2 text-sm font-semibold text-blue-500 hover:bg-blue-100"
+                >
+                    Load more
+                </button>
+                )}
             </section>
         </div>
         </main>   
