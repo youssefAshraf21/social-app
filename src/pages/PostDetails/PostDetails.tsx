@@ -17,10 +17,10 @@
     import profileImage from "../../assets/profile.png";
 
     export default function PostDetails() {
-    const hasImage = true;
 
     const [post, setPost] = useState<Post>();
     const [comments, setComments] = useState<TopComment[]>([]);
+    const hasImage = !!post?.image;
 
     const { token } = useContext(tokenContext);
     const { postId } = useParams();

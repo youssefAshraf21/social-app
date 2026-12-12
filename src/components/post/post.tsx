@@ -116,9 +116,11 @@ export default function PostCard({ post }: Props) {
           </div>
         </div>
 
-        <button className="mt-3 text-sm font-medium text-main hover:text-gray-900 hover:underline">
-          View all comments
-        </button>
+        <Link to={`/postdetails/${post._id}`}>
+          <button className="mt-3 text-sm font-medium text-main hover:text-gray-900 hover:underline">
+            View all comments
+          </button>
+        </Link>
       </section>
       }
     </article>
