@@ -1,31 +1,30 @@
+import { Skeleton } from "@heroui/react";
+
     export default function PostSkeleton() {
     return (
-        <article className="w-full animate-pulse overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm">
-        <header className="flex items-center gap-3 p-4">
-            <div className="h-11 w-11 rounded-full bg-gray-200" />
-            <div className="space-y-2">
-            <div className="h-3 w-32 rounded-lg bg-gray-200" />
-            <div className="h-3 w-48 rounded-lg bg-gray-200" />
-            </div>
-        </header>
-
-        <div className="space-y-2 px-4 pb-3">
-            <div className="h-3 w-full rounded-lg bg-gray-200" />
-            <div className="h-3 w-4/5 rounded-lg bg-gray-200" />
+        <>
+        
+        
+     {[0,1,2].map(()=> {
+        return    <div>
+            <div className="flex items-center gap-3">
+      <Skeleton className="h-10 w-10 shrink-0 rounded-full" />
+      <div className="flex-1 space-y-2">
+        <Skeleton className="h-3 w-36 rounded-lg" />
+        <Skeleton className="h-3 w-24 rounded-lg" />
+      </div>
+    </div>
+    <div className="shadow-panel space-y-5 rounded-lg p-4">
+      <Skeleton className="h-32 rounded-lg" />
+      <div className="space-y-3">
+        <Skeleton className="h-3 w-3/5 rounded-lg" />
+        <Skeleton className="h-3 w-4/5 rounded-lg" />
+        <Skeleton className="h-3 w-2/5 rounded-lg" />
+      </div>
+    </div>
         </div>
-
-        <div className="h-72 w-full bg-gray-200" />
-
-        <div className="flex items-center justify-between px-4 py-3">
-            <div className="h-3 w-16 rounded-lg bg-gray-200" />
-            <div className="h-3 w-32 rounded-lg bg-gray-200" />
-        </div>
-
-        <div className="grid grid-cols-3 gap-2 border-t border-gray-200 p-2">
-            <div className="h-9 rounded-lg bg-gray-200" />
-            <div className="h-9 rounded-lg bg-gray-200" />
-            <div className="h-9 rounded-lg bg-gray-200" />
-        </div>
-        </article>
+     })}
+        </>
+        
     );
     }

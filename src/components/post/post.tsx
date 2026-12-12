@@ -69,6 +69,7 @@ export default function PostCard({ post }: Props) {
         <span className="flex gap-3">
           <span>{post.commentsCount} comments</span>
           <span>{post.sharesCount} shares</span>
+          <button className="text-blue-600  font-semibold hover:text-blue-700 hover:underline transition-all duration-300 ">view details</button>
         </span>
       </div>
 

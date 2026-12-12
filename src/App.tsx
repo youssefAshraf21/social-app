@@ -9,6 +9,7 @@ import AuthLayout from "./Layout/AuthLayout"
 import Notifications from "./pages/Notifications/Notifications"
 import AppProtectedRoutes from "./ProtectedRoutes/AppProtectedRoutes"
 import Suggestion from "./pages/Suggestion/Suggestion"
+import PostDetails from "./pages/PostDetails/PostDetails"
 function App() {
 
 
@@ -22,6 +23,7 @@ function App() {
 
     {path:"", element: <AppProtectedRoutes> <Mainlayout /> </AppProtectedRoutes> , children:[
       { index: true , element: <Navigate to={"/home"} /> },
+      {path: "/postdetails/:postId", element:<PostDetails/> },
       {path: "/home" , element:<NewsFeed />},
       {path: "/profile" , element:<Profile />},
       {path: "/notifications" , element:<Notifications />},
