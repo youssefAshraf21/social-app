@@ -5,8 +5,9 @@ import { Skeleton } from "@heroui/react";
         <>
         
         
-     {[0,1,2].map(()=> {
-        return    <div>
+     {[0,1,2].map((item)=> { 
+      
+        return    <div key={item}>
             <div className="flex items-center gap-3">
       <Skeleton className="h-10 w-10 shrink-0 rounded-full" />
       <div className="flex-1 space-y-2">

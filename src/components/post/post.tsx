@@ -1,5 +1,9 @@
 import { Link } from "react-router";
 import type { Post } from "../../types/newsfeed";
+import { Button, Dropdown, Label } from "@heroui/react";
+import { FiMoreHorizontal } from "react-icons/fi";
+import { CiBookmark } from "react-icons/ci";
+
 
 type Props = {
     post: Post;
@@ -10,45 +14,72 @@ export default function PostCard({ post }: Props) {
   return (
     <article className="w-full overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm mb-5">
       {/* 1. Header */}
-      <header className="flex items-center gap-3 p-4">
-        <img
-          src={post.user.photo}
-          alt={post.user.name}
-          className="h-11 w-11 rounded-full object-cover"
-        />
-        <div className="min-w-0">
-          <h3 className="truncate text-sm font-semibold text-gray-900">
-            {post.user.name}
-          </h3>
-          <div className="flex items-center gap-1.5 text-xs text-gray-500">
-            <span>{post.user.username}</span>
-            <span>•</span>
-            <time>{new Date(post.createdAt).toLocaleDateString("en-US", {
+      <header className="flex items-center justify-between gap-3 p-4">
+    {/* Left side: avatar + user info */}
+    <div className="flex min-w-0 items-center gap-3">
+      <img
+        src={post.user.photo}
+        alt={post.user.name}
+        className="h-11 w-11 shrink-0 rounded-full object-cover"
+      />
+      <div className="min-w-0">
+        <h3 className="truncate text-sm font-semibold text-gray-900">
+          {post.user.name}
+        </h3>
+        <div className="flex items-center gap-1.5 text-xs text-gray-500">
+          <span>{post.user.username}</span>
+          <span>•</span>
+          <time>
+            {new Date(post.createdAt).toLocaleDateString("en-US", {
               month: "short",
               day: "numeric",
-              year: "numeric"
-            })}</time>
-            <span>•</span>
-            <span className="flex items-center gap-1">
-              {/* Globe icon */}
-              <svg
-                width="12"
-                height="12"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              >
-                <circle cx="12" cy="12" r="10" />
-                <path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20" />
-              </svg>
-              {post.privacy}
-            </span>
-          </div>
+              year: "numeric",
+            })}
+          </time>
+          <span>•</span>
+          <span className="flex items-center gap-1">
+            {/* Globe icon */}
+            <svg
+              width="12"
+              height="12"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <circle cx="12" cy="12" r="10" />
+              <path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20" />
+            </svg>
+            {post.privacy}
+          </span>
         </div>
-      </header>
+      </div>
+    </div>
+
+    {/* Right side: three dots */}
+    <button
+      aria-label="More options"
+      className="shrink-0 rounded-full p-2 text-gray-500 transition-colors "
+    >
+      <Dropdown>
+      <Button aria-label="Menu" variant="secondary">
+        <FiMoreHorizontal size={20} />
+      </Button>
+      <Dropdown.Popover className="min-w-0 w-fit rounded-md">
+        <Dropdown.Menu className="w-fit">
+          <Dropdown.Item id="new-file" textValue="Save post">
+            <Label className="flex items-center gap-2 whitespace-nowrap">
+              <CiBookmark />
+              Save Post
+            </Label>
+          </Dropdown.Item>
+        </Dropdown.Menu>
+      </Dropdown.Popover>
+    </Dropdown>
+    </button>
+  </header>
 
       {/* 2. Post text */}
       <p className="px-4 pb-3 text-sm leading-relaxed text-gray-800">

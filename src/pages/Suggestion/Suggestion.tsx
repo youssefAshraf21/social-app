@@ -32,6 +32,14 @@ import { useNavigate } from "react-router";
     },[token])
 
 
+    const [search , setSearch] = useState<string>("")
+const filtered = suggsesion.filter(
+  (f) =>
+    f.name.toLowerCase().includes(search.toLowerCase()) ||
+    f.username.toLowerCase().includes(search.toLowerCase())
+);
+
+
     return (
         <>
             <main className="min-h-screen bg-slate-100 px-4 py-4">
@@ -65,6 +73,8 @@ import { useNavigate } from "react-router";
                 name="all-friends-search"
                 variant="primary"
                 aria-label="search friend"
+                value={search}
+                onChange={setSearch}
                 className="w-full"
                 >
                 <SearchField.Group className="w-full rounded-xl border-2 border-gray-200 bg-slate-50">
@@ -80,7 +90,7 @@ import { useNavigate } from "react-router";
 
             {/* Cards grid: 1 column on mobile, 2 on larger screens */}
             <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
-                    {suggsesion.slice(0, visibleCount).map((friend) => (
+                    {filtered.slice(0, visibleCount).map((friend) => (
                 <SuggFrindCard key={friend._id} friend={friend} />
                 ))}
             </div>

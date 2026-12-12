@@ -30,7 +30,16 @@ function showMore() {
   navigate("/suggestion")
 }
 
+const [search , setSearch] = useState<string>("")
+const filtered = suggsesion.filter(
+  (f) =>
+    f.name.toLowerCase().includes(search.toLowerCase()) ||
+    f.username.toLowerCase().includes(search.toLowerCase())
+);
+
   return (
+
+
     <>
       <div className="col-span-3 bg-white p-4 rounded-2xl shadow-md space-y-1">
         <div className="flex flex-col items-center justify-center gap-3 p-1">
@@ -42,15 +51,21 @@ function showMore() {
                 <span className="bg-gray-200 px-2 rounded-full text-gray-500">5</span>
             </div>
             <div>
-                <SearchField name="primary-search" variant="primary" aria-label="search friend">
-                    <SearchField.Group className={"bg-gray-100"}>
-                    <SearchField.SearchIcon />
-                    <SearchField.Input className="w-70 " placeholder="Search Friend..." />
-                    <SearchField.ClearButton />
-                    </SearchField.Group>
-                </SearchField>
+                <SearchField
+                name="primary-search"
+                variant="primary"
+                aria-label="search friend"
+                value={search}
+                onChange={setSearch}
+              >
+                <SearchField.Group className="bg-gray-100">
+                  <SearchField.SearchIcon />
+                  <SearchField.Input className="w-70" placeholder="Search Friend..." />
+                  <SearchField.ClearButton />
+                </SearchField.Group>
+              </SearchField>
             </div>
-              {suggsesion.slice(0,5).map((friend) => (
+              {filtered.slice(0,5).map((friend) => (
               <SuggFrindCard key={friend._id} friend={friend} />
             ))}
             <button

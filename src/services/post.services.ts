@@ -1,7 +1,8 @@
 import axios from "axios";
+const API_URL = import.meta.env.VITE_API_BASE_URL
 
 export async function GetAllPost(token: string) {
-    const data = await axios.get("https://route-posts.routemisr.com/posts",
+    const data = await axios.get(`${API_URL}/posts`,
         {
             headers: {
         Authorization: `Bearer ${token}`
@@ -12,7 +13,7 @@ export async function GetAllPost(token: string) {
 }   
 
 export async function GetSinglePost(token: string, postId : string) {
-    const data = await axios.get(`https://route-posts.routemisr.com/posts/${postId}`,
+    const data = await axios.get(`${API_URL}/posts/${postId}`,
         {
             headers: {
         Authorization: `Bearer ${token}`
