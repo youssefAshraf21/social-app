@@ -22,22 +22,24 @@ export default function Navbar() {
 return (
     <>
     <nav className="bg-white shadow-md">
-        <div className="container mx-auto flex items-center justify-between py-3 px-3 rounded-lg">
+        <div className="container mx-auto flex flex-wrap items-center justify-between gap-y-2 py-3 px-3 rounded-lg">
             <div className="nav-logo flex items-center gap-2">
                 <img src={logo} alt="logo" width="40" />
-                <h2 className="text-xl font-bold">Route Posts</h2>
+                <h2 className="hidden text-xl font-bold sm:block">Route Posts</h2>
             </div>
-            <div className="nav-links">
-                <Tabs className="w-full max-w-md">
+
+            {/* On mobile: goes to its own row below. On md and up: sits in the middle */}
+            <div className="nav-links order-3 flex w-full justify-center md:order-0 md:w-auto">
+                <Tabs className="w-full md:max-w-md">
                     <Tabs.ListContainer className="p-1">
-                        <Tabs.List aria-label="Options">
+                        <Tabs.List aria-label="Options" className="w-full justify-around">
                             <Tabs.Tab
                                 id="overview"
                                 className="gap-1 font-bold text-gray-500 hover:bg-gray-100 hover:text-main data-[selected=true]:text-main transition-all"
                                 onClick={() => navigate("/home")}
                             >
                                 <IoHomeOutline size={18} />
-                                Feed
+                                <span className="text-sm md:text-base">Feed</span>
                                 <Tabs.Indicator />
                             </Tabs.Tab>
 
@@ -47,7 +49,7 @@ return (
                                 onClick={() => navigate("/profile")}
                             >
                                 <IoPersonOutline size={18} />
-                                Profile
+                                <span className="text-sm md:text-base">Profile</span>
                                 <Tabs.Indicator />
                             </Tabs.Tab>
 
@@ -57,19 +59,20 @@ return (
                                 onClick={() => navigate("/notifications")}
                             >
                                 <IoNotificationsOutline size={18} />
-                                Notifications
+                                <span className="text-sm md:text-base">Notifications</span>
                                 <Tabs.Indicator />
                             </Tabs.Tab>
                         </Tabs.List>
                     </Tabs.ListContainer>
                 </Tabs>
             </div>
+
             <div className="nav-actions">
                 <Dropdown>
                     <Button aria-label="Menu" variant="secondary" className="bg-gray-100 rounded-xl px-3 py-2 hover:bg-gray-200">
                         <div className="flex items-center justify-center gap-2 ">
                             <img src={profileImage} alt="Profile" width="30" />
-                            <p>Youssef Ashraf</p>
+                            <p className="hidden sm:block">Youssef Ashraf</p>
                             <IoMenuOutline />
                         </div>
                     </Button>

@@ -36,6 +36,7 @@ export interface Post {
 export interface TopComment {
   _id: string;
   content: string;
+  image?: string;
   commentCreator: PostUser;
   createdAt: string;
 }

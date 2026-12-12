@@ -35,7 +35,6 @@ export default function NewsFeed() {
           <Sidebar />
         </div>
         <div className="col-span-7 space-y-4">
-          <PostDetails/>
           {loading
             ? <PostSkeleton/>
             : posts.map((post) => <PostCard key={post._id} post={post} />)}
