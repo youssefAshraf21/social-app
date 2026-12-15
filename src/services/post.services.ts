@@ -22,3 +22,13 @@ export async function GetSinglePost(token: string, postId : string) {
     )
     return data
 }  
+export async function GetUserPosts(token: string, userId : string) {
+    const data = await axios.get(`${API_URL}//users/${userId}/posts`,
+        {
+            headers: {
+        Authorization: `Bearer ${token}`
+        }
+    }
+    )
+    return data
+}  

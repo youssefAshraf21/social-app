@@ -64,12 +64,9 @@ export default function PostCard({ post, refetchPosts }: Props) {
     </div>
 
     {/* Right side: three dots */}
-    <button
-      aria-label="More options"
-      className="shrink-0 rounded-full p-2 text-gray-500 transition-colors "
-    >
+ 
       <Dropdown>
-      <Button aria-label="Menu" variant="secondary">
+      <Button aria-label="More options" variant="secondary">
         <FiMoreHorizontal size={20} />
       </Button>
       <Dropdown.Popover className="min-w-0 w-fit rounded-md">
@@ -83,7 +80,6 @@ export default function PostCard({ post, refetchPosts }: Props) {
         </Dropdown.Menu>
       </Dropdown.Popover>
     </Dropdown>
-    </button>
   </header>
 
       {/* 2. Post text */}
@@ -161,7 +157,7 @@ export default function PostCard({ post, refetchPosts }: Props) {
             View all comments
           </button>
         </Link>
-         
+        
       </section>
       } 
       {click && <AddComment postId={post._id} refetchPosts={refetchPosts}/>}

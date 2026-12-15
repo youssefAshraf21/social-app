@@ -1,13 +1,13 @@
 import { Button, Dropdown, Label, Tabs } from "@heroui/react"
 import logo from "../../assets/linkedin.png"
-import profileImage from "../../assets/profile.png"
 import { IoHomeOutline, IoMenuOutline, IoNotificationsOutline, IoPersonOutline, IoSettings } from "react-icons/io5";
 import { useNavigate } from "react-router";
 import { useContext } from "react";
 import { tokenContext } from "../../context/AuthContext";
+import { userContext } from "../../context/UserContext";
 
 export default function Navbar() {
-
+    const { user } = useContext(userContext);
     const {setToken} = useContext(tokenContext)
     const navigate = useNavigate();
 
@@ -71,8 +71,8 @@ return (
                 <Dropdown>
                     <Button aria-label="Menu" variant="secondary" className="bg-gray-100 rounded-xl px-3 py-2 hover:bg-gray-200">
                         <div className="flex items-center justify-center gap-2 ">
-                            <img src={profileImage} alt="Profile" width="30" />
-                            <p className="hidden sm:block">Youssef Ashraf</p>
+                            <img src={user?.photo} className="rounded-full" alt="Profile" width="30" />
+                            <p className="hidden sm:block">{user?.name}</p>
                             <IoMenuOutline />
                         </div>
                     </Button>

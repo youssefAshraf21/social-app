@@ -5,9 +5,11 @@ import { MdCancel } from "react-icons/md";
 import { useContext, useRef, useState } from 'react'
 import { tokenContext } from '../../context/AuthContext';
 import { Spinner } from '@heroui/react';
+import { userContext } from '../../context/UserContext';
 
     export default function AddComment({postId , refetchPosts}: {postId : string, refetchPosts : ()=> void}) {
         const {token} = useContext(tokenContext)
+        const { user } = useContext(userContext);
 
         const [userTextInput, setUserTextInput] = useState<string | "">("")
         const [userImageInput, setUserImageInput] = useState<File>()
@@ -54,7 +56,7 @@ import { Spinner } from '@heroui/react';
         <div className="flex items-start gap-3 bg-slate-50 p-4"> 
         {/* Avatar */}
         <img
-            src=""
+            src={user?.photo}
             alt="George Williams"
             className="h-10 w-10 shrink-0 rounded-full object-cover bg-slate-200"
         />
@@ -67,7 +69,7 @@ import { Spinner } from '@heroui/react';
                 setUserTextInput(e.target.value)
             }}
             type="text"
-            placeholder="Comment as George Williams..."
+            placeholder={`Comment as ${user?.name}...`}
             className="w-full bg-transparent text-sm text-slate-700 placeholder-slate-500 outline-none"
             />
 
