@@ -36,6 +36,7 @@ import { userContext } from '../../context/UserContext';
                 const {data} = await createComment(token,postId, formData)
                 if(data.success) {
                     setUserTextInput("")
+                    setUserImageInput(undefined)
                     refetchPosts()
                 }
             } catch (error) {
@@ -97,7 +98,7 @@ import { userContext } from '../../context/UserContext';
                 onClick={() => {
                     addNewComment(postId)
                 }}
-                disabled={!userTextInput.trim() || loading}
+                disabled={(!userTextInput.trim() && !userImageInput) || loading}
                 type="button"
                 aria-label="Send comment"
                 className="flex h-9 w-9 items-center justify-center rounded-full bg-blue-500 text-white transition-all duration-300 hover:bg-blue-100 hover:text-blue-600 disabled:cursor-not-allowed disabled:bg-blue-300 disabled:hover:bg-blue-300 disabled:hover:text-white"

@@ -5,18 +5,21 @@ import { isAxiosError } from "axios";
 import { GetUserPosts } from "../../services/post.services";
 import { tokenContext } from "../../context/AuthContext";
 import type { Post } from "../../types/newsfeed";
+import PostCard from "../../components/post/post";
 
 export default function Profile() {
       const { user } = useContext(userContext);
       const {token} = useContext(tokenContext)
       const userId = user?._id
       const [userPosts , setUserPosts] = useState<Post[]>([])
+      const [active, setActive] = useState<boolean>(true)
 
   async function getPostsOfUser() {
     try {
       const {data} = await GetUserPosts(token! , userId!)
       const finaleData = data.data.posts
       setUserPosts(finaleData)
+      console.log(finaleData)
     } catch (error) {
       isAxiosError(error) && console.log(error);
       
@@ -99,6 +102,7 @@ export default function Profile() {
             </div>
 
             {/* Posts stats */}
+            {/* Posts stats */}
             <div className="grid grid-cols-2 gap-3 md:grid-cols-1">
               <div className="rounded-2xl border border-blue-100 bg-blue-50/60 p-4">
                 <p className="text-xs font-bold uppercase text-blue-900">My Posts</p>
@@ -116,18 +120,29 @@ export default function Profile() {
       </section>
 
       {/* Tabs */}
+      {/* Tabs */}
       <section className="flex items-center justify-between gap-2 rounded-2xl bg-white p-2 shadow-sm sm:p-3">
         <div className="flex gap-1 rounded-xl bg-slate-100 p-1">
           <button
             type="button"
-            className="flex items-center gap-1.5 rounded-lg bg-white px-3 py-2 text-sm font-semibold text-blue-600 shadow-sm sm:gap-2 sm:px-4"
+            onClick={() => setActive(true)}
+            className={`flex items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-semibold transition-all duration-300 sm:gap-2 sm:px-4 ${
+              active
+                ? "bg-white text-blue-600 shadow-sm"
+                : "text-slate-700 hover:bg-slate-200"
+            }`}
           >
             <FiFileText size={16} />
             My Posts
           </button>
           <button
             type="button"
-            className="flex items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-semibold text-slate-700 sm:gap-2 sm:px-4"
+            onClick={() => setActive(false)}
+            className={`flex items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-semibold transition-all duration-300 sm:gap-2 sm:px-4 ${
+              !active
+                ? "bg-white text-blue-600 shadow-sm"
+                : "text-slate-700 hover:bg-slate-200"
+            }`}
           >
             <FiBookmark size={16} />
             Saved
@@ -135,9 +150,18 @@ export default function Profile() {
         </div>
 
         <span className="shrink-0 rounded-full bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-600">
-          1
+          {active ? userPosts.length : user?.bookmarksCount}
         </span>
       </section>
+      <div>
+        {userPosts.length === 0 ? (
+          <p className="py-10 text-center text-sm text-gray-500">No posts yet.</p>
+        ) : (
+          userPosts.map((post) => (
+            <PostCard key={post._id} post={post} refetchPosts={getPostsOfUser} />
+          ))
+        )}
+      </div>
     </div>
   );
 }

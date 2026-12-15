@@ -7,7 +7,6 @@ import { useState } from "react";
 import AddComment from "./AddComment";
 
 
-
 type Props = {
     post: Post;
     refetchPosts : () => {}
@@ -138,27 +137,42 @@ export default function PostCard({ post, refetchPosts }: Props) {
       {/* 6. Top comment */}
       {post.topComment && 
         <section className="border-t border-gray-200 bg-gray-50 px-4 py-3">
-        <div className="flex items-start gap-2.5">
-          <img
-            src={post.topComment?.commentCreator.photo}
-            alt="Commenter avatar"
-            className="h-8 w-8 rounded-full object-cover"
-          />
-          <div className="rounded-2xl bg-gray-100 px-3 py-2">
-            <h4 className="text-xs font-semibold text-gray-900">{post.topComment?.commentCreator.name}</h4>
-            <p className="text-sm text-gray-700">
-              {post.topComment?.content}
-            </p>
-          </div>
-        </div>
+  <div className="flex items-start gap-2.5">
+    <img
+      src={post.topComment.commentCreator.photo}
+      alt={post.topComment.commentCreator.name}
+      className="h-8 w-8 shrink-0 rounded-full object-cover"
+    />
 
-        <Link to={`/postdetails/${post._id}`}>
-          <button className="mt-3 text-sm font-medium text-main hover:text-gray-900 hover:underline">
-            View all comments
-          </button>
-        </Link>
-        
-      </section>
+    <div className="min-w-0 flex-1">
+      {/* Text bubble */}
+      <div className="w-fit max-w-full rounded-2xl bg-gray-100 px-3 py-2">
+        <h4 className="text-xs font-semibold text-gray-900">
+          {post.topComment.commentCreator.name}
+        </h4>
+        <p className="break-words text-sm text-gray-700">
+          {post.topComment.content}
+        </p>
+      </div>
+
+      {/* Comment image (only if it exists) */}
+      {post.topComment.image && (
+        <img
+          src={post.topComment.image}
+          alt="Comment attachment"
+          className="mt-2 max-h-60 w-full max-w-xs rounded-xl border border-gray-200 object-cover"
+        />
+      )}
+    </div>
+  </div>
+
+  <Link
+    to={`/postdetails/${post._id}`}
+    className="mt-3 inline-block text-sm font-medium text-main hover:text-gray-900 hover:underline"
+  >
+    View all comments
+  </Link>
+</section>
       } 
       {click && <AddComment postId={post._id} refetchPosts={refetchPosts}/>}
     </article>
