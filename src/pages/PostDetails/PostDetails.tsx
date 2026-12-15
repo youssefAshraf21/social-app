@@ -5,7 +5,6 @@
     FiThumbsUp,
     FiMessageCircle,
     FiShare2,
-    FiSmile,
     } from "react-icons/fi";
     import { Link, useParams } from "react-router";
     import { useContext, useEffect, useState } from "react";
@@ -14,7 +13,7 @@
     import { getCommentPost } from "../../services/commnets.services";
     import { tokenContext } from "../../context/AuthContext";
     import type { Post, TopComment } from "../../types/newsfeed";
-    import profileImage from "../../assets/profile.png";
+import AddComment from "../../components/post/AddComment";
 
     export default function PostDetails() {
 
@@ -189,21 +188,14 @@
             </div>
 
             {/* Comment input */}
-            <div className="flex items-center gap-2 border-t border-gray-200 p-3">
-            <img
-                src={profileImage}
-                alt="Your avatar"
-                className="h-8 w-8 rounded-full object-cover"
-            />
-            <div className="flex flex-1 items-center rounded-full bg-gray-100 px-3">
-                <input
-                type="text"
-                placeholder="Write a comment..."
-                className="w-full bg-transparent py-2 text-sm text-gray-800 outline-none placeholder:text-gray-500"
-                />
-                <FiSmile size={18} className="text-gray-500" />
-            </div>
-            </div>
+            {/* Comment input */}
+<AddComment
+  postId={postId!}
+  refetchPosts={() => {
+    getComments();
+    getPostDetails();
+  }}
+/>
         </aside>
         </main>
     );

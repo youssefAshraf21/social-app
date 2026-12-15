@@ -11,3 +11,14 @@ export async function getCommentPost(token: string, postId : string) {
     )
     return data
 }  
+export async function createComment(token: string, postId : string , formData:FormData) {
+    const data = await axios.post(`${API_URL}/posts/${postId}/comments`,formData,
+        {
+            headers: {
+        Authorization: `Bearer ${token}`
+        }
+    }
+    )
+    return data
+}  
+

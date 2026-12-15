@@ -6,25 +6,24 @@ import type { Post } from "../../types/newsfeed";
 import { tokenContext } from "../../context/AuthContext";
 import { GetAllPost } from "../../services/post.services";
 import PostSkeleton from "../../components/PostSkeleton/PostSkeleton";
-import PostDetails from "../PostDetails/PostDetails";
 
 export default function NewsFeed() {
   const [posts, setPosts] = useState<Post[]>([]);
   const { token } = useContext(tokenContext);
   const [loading, setLoading] = useState<boolean>(true);
 
-  useEffect(() => {
-    async function getPosts() {
-      try {
-        const data = await GetAllPost(token!);
-        setPosts(data.data.data.posts);
-      } catch (error) {
-        console.log(error);
-      } finally {
-        setLoading(false);
-      }
+  async function getPosts() {
+    try {
+      const data = await GetAllPost(token!);
+      setPosts(data.data.data.posts);
+    } catch (error) {
+      console.log(error);
+    } finally {
+      setLoading(false);
     }
+  }
 
+  useEffect(() => {
     getPosts();
   }, [token]);
 
@@ -37,7 +36,7 @@ export default function NewsFeed() {
         <div className="col-span-7 space-y-4">
           {loading
             ? <PostSkeleton/>
-            : posts.map((post) => <PostCard key={post._id} post={post} />)}
+            : posts.map((post) => <PostCard key={post._id} post={post} refetchPosts={getPosts}  />)}
         </div>
 
         <div className="col-span-3 py-3">
