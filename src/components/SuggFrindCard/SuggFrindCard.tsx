@@ -8,23 +8,23 @@ export default function SuggFrindCard({friend}: {friend: Friend}) {
   return (
     <>
       <div className="w-full border border-gray-200 p-3 rounded-xl">
-                <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-2">
+                <div className="flex min-w-0 items-center justify-between gap-2">
+                    <div className="flex min-w-0 items-center gap-2">
                     <img
                         src={friend.photo}
                         className="w-10 h-10 rounded-full object-cover"
                         alt="User"
                     />
-                    <div>
-                        <h3 className="font-bold text-sm text-gray-800">
+                    <div className="min-w-0">
+                        <h3 className="truncate text-sm font-bold text-gray-800">
                         {friend.name}
                         </h3>
-                        <p className="text-xs text-gray-400">
+                        <p className="truncate text-xs text-gray-400">
                         {friend.username}
                         </p>
                     </div>
                     </div>
-                    <Button className="flex items-center gap-1 bg-blue-100 text-blue-500 rounded-full px-3 py-2 text-xs font-semibold min-w-0 hover:bg-blue-200 transition-all duration-300">
+                    <Button className="flex shrink-0 items-center gap-1 rounded-full bg-blue-100 px-2 py-2 text-xs font-semibold text-blue-500 transition-all duration-300 hover:bg-blue-200 sm:px-3">
                     <IoMdPersonAdd size={14} />
                     Follow
                     </Button>

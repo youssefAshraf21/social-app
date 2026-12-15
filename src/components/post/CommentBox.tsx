@@ -5,7 +5,7 @@
 
     export default function CommentBox() {
     return (
-        <div className="flex items-start gap-3 bg-slate-50 p-4">
+        <div className="flex items-start gap-2 bg-slate-50 p-3 sm:gap-3 sm:p-4">
         {/* Avatar */}
         <img
             src={AVATAR_SRC}
@@ -14,7 +14,7 @@
         />
 
         {/* Input card */}
-        <div className="flex-1 rounded-2xl border border-slate-200 bg-slate-100 px-5 pb-3 pt-4">
+        <div className="min-w-0 flex-1 rounded-2xl border border-slate-200 bg-slate-100 px-3 pb-3 pt-4 sm:px-5">
             <input
             type="text"
             placeholder="Comment as George Williams..."

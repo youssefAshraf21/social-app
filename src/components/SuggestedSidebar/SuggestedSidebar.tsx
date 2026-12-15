@@ -41,16 +41,16 @@ const filtered = suggsesion.filter(
 
 
     <>
-      <div className="col-span-3 bg-white p-4 rounded-2xl shadow-md space-y-1">
+      <div className="w-full rounded-2xl bg-white p-3 shadow-md sm:p-4">
         <div className="flex flex-col items-center justify-center gap-3 p-1">
-            <div className="flex justify-between align-items-center w-full">
+            <div className="flex w-full items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
                     <LiaUserFriendsSolid className="text-blue-400" size={24} />
-                    <h1 className="text-lg font-bold">Suggested Friends</h1>
+                    <h1 className="text-base font-bold sm:text-lg">Suggested Friends</h1>
                 </div>
                 <span className="bg-gray-200 px-2 rounded-full text-gray-500">5</span>
             </div>
-            <div>
+            <div className="w-full">
                 <SearchField
                 name="primary-search"
                 variant="primary"
@@ -58,9 +58,9 @@ const filtered = suggsesion.filter(
                 value={search}
                 onChange={setSearch}
               >
-                <SearchField.Group className="bg-gray-100">
+                <SearchField.Group className="w-full bg-gray-100">
                   <SearchField.SearchIcon />
-                  <SearchField.Input className="w-70" placeholder="Search Friend..." />
+                  <SearchField.Input className="w-full min-w-0" placeholder="Search Friend..." />
                   <SearchField.ClearButton />
                 </SearchField.Group>
               </SearchField>

@@ -30,7 +30,7 @@ export default function PostCard({ post, refetchPosts }: Props) {
         <h3 className="truncate text-sm font-semibold text-gray-900">
           {post.user.name}
         </h3>
-        <div className="flex items-center gap-1.5 text-xs text-gray-500">
+        <div className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-xs text-gray-500">
           <span>{post.user.username}</span>
           <span>•</span>
           <time>
@@ -87,18 +87,20 @@ export default function PostCard({ post, refetchPosts }: Props) {
       </p>
 
       {/* 3. Post image */}
-      {post.image && 
-      <img
-        src={post.image}
-        alt="Post attachment"
-        className="max-h-120 w-full object-cover"
-      />
-      }
+      {post.image && (
+        <div className="flex justify-center bg-gray-100">
+          <img
+            src={post.image}
+            alt="Post attachment"
+            className="max-h-96 w-full object-contain"
+          />
+        </div>
+      )}
 
       {/* 4. Counters */}
-      <div className="flex items-center justify-between px-4 py-2 text-xs text-gray-500">
-        <span>{post.likesCount} likes</span>
-        <span className="flex gap-3">
+      <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 px-4 py-2 text-[11px] text-gray-500 sm:text-xs">
+        <span className="shrink-0">{post.likesCount} likes</span>
+        <span className="flex flex-wrap items-center justify-end gap-x-3 gap-y-1">
           <span>{post.commentsCount} comments</span>
           <span>{post.sharesCount} shares</span>
           <Link to={`/postdetails/${post._id}`} className="text-blue-600  font-semibold hover:text-blue-700 hover:underline transition-all duration-300 ">view details</Link>
@@ -150,7 +152,7 @@ export default function PostCard({ post, refetchPosts }: Props) {
         <h4 className="text-xs font-semibold text-gray-900">
           {post.topComment.commentCreator.name}
         </h4>
-        <p className="break-words text-sm text-gray-700">
+        <p className="wrap-break-word text-sm text-gray-700">
           {post.topComment.content}
         </p>
       </div>

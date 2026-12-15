@@ -28,18 +28,18 @@ export default function NewsFeed() {
   }, [token]);
 
   return (
-    <main className="container mx-auto w-full mt-4 px-4">
-      <div className="grid grid-cols-12 gap-4">
-        <div className="col-span-2">
+    <main className="container mx-auto mt-4 w-full px-3 sm:px-4">
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-12">
+        <div className="min-w-0 md:col-span-3 xl:col-span-2">
           <Sidebar />
         </div>
-        <div className="col-span-7 space-y-4">
+        <div className="min-w-0 space-y-4 md:col-span-9 xl:col-span-7">
           {loading
             ? <PostSkeleton/>
             : posts.map((post) => <PostCard key={post._id} post={post} refetchPosts={getPosts}  />)}
         </div>
 
-        <div className="col-span-3 py-3">
+        <div className="min-w-0 py-3 md:col-span-12 xl:col-span-3">
           <SuggestedSidebar />
         </div>
       </div>

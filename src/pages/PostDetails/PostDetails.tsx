@@ -55,13 +55,13 @@ import AddComment from "../../components/post/AddComment";
 
     return (
         <main
-        className={`flex h-screen flex-col overflow-hidden lg:flex-row ${
+        className={`flex h-dvh flex-col overflow-hidden lg:flex-row ${
             hasImage ? "bg-black" : "bg-slate-100 p-4"
         }`}
         >
         {/* Left side: image */}
         {hasImage && (
-            <section className="relative flex h-[40vh] min-w-0 items-center justify-center bg-black lg:h-full lg:flex-1">
+            <section className="relative flex h-[35dvh] min-h-40 min-w-0 items-center justify-center bg-black sm:h-[45dvh] lg:h-full lg:flex-1">
             <Link to={"/home"}>
                 <button className="absolute left-4 top-4 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-white/90 text-gray-800 transition-colors hover:bg-white">
                 <FiX size={20} />
@@ -80,8 +80,8 @@ import AddComment from "../../components/post/AddComment";
         <aside
             className={`flex min-h-0 flex-col bg-white ${
             hasImage
-                ? "w-full flex-1 lg:h-full lg:w-96 lg:flex-none"
-                : "mx-auto h-full w-full max-w-xl rounded-2xl border border-gray-200 shadow-sm"
+                ? "min-h-0 w-full flex-1 lg:h-full lg:w-96 lg:flex-none"
+                : "mx-auto h-full min-h-0 w-full max-w-xl rounded-2xl border border-gray-200 shadow-sm"
             }`}
         >
             {/* User header */}
@@ -113,7 +113,7 @@ import AddComment from "../../components/post/AddComment";
             </header>
 
             {/* Post text */}
-            <p className="px-4 pb-3 text-sm text-gray-800">{post?.body}</p>
+            <p className="break-words px-4 pb-3 text-sm text-gray-800">{post?.body}</p>
 
             {/* Counters */}
             <div className="flex items-center justify-between px-4 py-2 text-xs text-gray-500">

@@ -22,44 +22,47 @@ export default function Navbar() {
 return (
     <>
     <nav className="bg-white shadow-md">
-        <div className="container mx-auto flex flex-wrap items-center justify-between gap-y-2 py-3 px-3 rounded-lg">
+        <div className="container mx-auto flex flex-wrap items-center justify-between gap-x-2 gap-y-2 rounded-lg px-3 py-3">
             <div className="nav-logo flex items-center gap-2">
                 <img src={logo} alt="logo" width="40" />
                 <h2 className="hidden text-xl font-bold sm:block">Route Posts</h2>
             </div>
 
             {/* On mobile: goes to its own row below. On md and up: sits in the middle */}
-            <div className="nav-links order-3 flex w-full justify-center md:order-0 md:w-auto">
-                <Tabs className="w-full md:max-w-md">
+            <div className="nav-links order-3 flex w-full min-w-0 justify-center md:order-0 md:w-auto">
+                <Tabs className="w-full max-w-full md:max-w-md">
                     <Tabs.ListContainer className="p-1">
-                        <Tabs.List aria-label="Options" className="w-full justify-around">
+                        <Tabs.List aria-label="Options" className="w-full min-w-0 justify-around">
                             <Tabs.Tab
                                 id="overview"
+                                aria-label="Feed"
                                 className="gap-1 font-bold text-gray-500 hover:bg-gray-100 hover:text-main data-[selected=true]:text-main transition-all"
                                 onClick={() => navigate("/home")}
                             >
                                 <IoHomeOutline size={18} />
-                                <span className="text-sm md:text-base">Feed</span>
+                                <span className="sr-only text-sm sm:not-sr-only md:text-base">Feed</span>
                                 <Tabs.Indicator />
                             </Tabs.Tab>
 
                             <Tabs.Tab
                                 id="analytics"
+                                aria-label="Profile"
                                 className="gap-1 font-bold text-gray-500 hover:bg-gray-100 hover:text-main data-[selected=true]:text-main transition-all"
                                 onClick={() => navigate("/profile")}
                             >
                                 <IoPersonOutline size={18} />
-                                <span className="text-sm md:text-base">Profile</span>
+                                <span className="sr-only text-sm sm:not-sr-only md:text-base">Profile</span>
                                 <Tabs.Indicator />
                             </Tabs.Tab>
 
                             <Tabs.Tab
                                 id="reports"
+                                aria-label="Notifications"
                                 className="gap-1 font-bold text-gray-500 hover:bg-gray-100 hover:text-main data-[selected=true]:text-main transition-all"
                                 onClick={() => navigate("/notifications")}
                             >
                                 <IoNotificationsOutline size={18} />
-                                <span className="text-sm md:text-base">Notifications</span>
+                                <span className="sr-only text-sm sm:not-sr-only md:text-base">Notifications</span>
                                 <Tabs.Indicator />
                             </Tabs.Tab>
                         </Tabs.List>
@@ -72,7 +75,7 @@ return (
                     <Button aria-label="Menu" variant="secondary" className="bg-gray-100 rounded-xl px-3 py-2 hover:bg-gray-200">
                         <div className="flex items-center justify-center gap-2 ">
                             <img src={user?.photo} className="rounded-full" alt="Profile" width="30" />
-                            <p className="hidden sm:block">{user?.name}</p>
+                            <p className="hidden max-w-32 truncate sm:block">{user?.name}</p>
                             <IoMenuOutline />
                         </div>
                     </Button>

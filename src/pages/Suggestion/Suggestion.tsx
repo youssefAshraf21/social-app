@@ -55,10 +55,10 @@ const filtered = suggsesion.filter(
             {/* Main container */}
             <section className="rounded-3xl border-2 border-gray-200 bg-white p-4 shadow-sm sm:p-5">
             {/* Title + count */}
-            <div className="flex items-center justify-between">
-                <div className="flex items-center gap-2">
-                <LiaUserFriendsSolid className="text-blue-500" size={22} />
-                <h1 className="text-xl font-bold text-gray-900">
+            <div className="flex items-center justify-between gap-2">
+            <div className="flex min-w-0 items-center gap-2">
+            <LiaUserFriendsSolid className="shrink-0 text-blue-500" size={22} />
+            <h1 className="text-base font-bold text-gray-900 sm:text-xl">
                     All Suggested Friends
                 </h1>
                 </div>
