@@ -6,6 +6,7 @@ import type { Post } from "../../types/newsfeed";
 import { tokenContext } from "../../context/AuthContext";
 import { GetAllPost } from "../../services/post.services";
 import PostSkeleton from "../../components/PostSkeleton/PostSkeleton";
+import CreatPost from "../../components/post/CreatPost";
 
 export default function NewsFeed() {
   const [posts, setPosts] = useState<Post[]>([]);
@@ -34,6 +35,7 @@ export default function NewsFeed() {
           <Sidebar />
         </div>
         <div className="min-w-0 space-y-4 md:col-span-9 xl:col-span-7">
+          <CreatPost/>
           {loading
             ? <PostSkeleton/>
             : posts.map((post) => <PostCard key={post._id} post={post} refetchPosts={getPosts}  />)}

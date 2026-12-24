@@ -3,8 +3,12 @@ import type { Post } from "../../types/newsfeed";
 import { Button, Dropdown, Label } from "@heroui/react";
 import { FiMoreHorizontal } from "react-icons/fi";
 import { CiBookmark } from "react-icons/ci";
-import { useState } from "react";
+import { useContext, useState } from "react";
 import AddComment from "./AddComment";
+import { LikeAndUnlikePost } from "../../services/post.services";
+import { tokenContext } from "../../context/AuthContext";
+import { isAxiosError } from "axios";
+import { FaHeart, FaRegHeart } from "react-icons/fa";
 
 
 type Props = {
@@ -15,6 +19,30 @@ type Props = {
 
 export default function PostCard({ post, refetchPosts }: Props) {
   const [click, setClick] = useState<boolean>(false)
+  const {token} = useContext(tokenContext)
+  const [isLiking, setIsLiking] = useState(false);
+  const [liked, setLiked] = useState(false);
+
+
+async function likesOnPost() {
+    if (!token || isLiking) return;
+
+    setIsLiking(true);
+
+    try {
+        await LikeAndUnlikePost(token, post._id);
+        setLiked((prev) => !prev);
+        refetchPosts();
+
+    } catch (error) {
+        if (isAxiosError(error)) {
+            console.log(error.response?.data);
+        }
+    } finally {
+        setIsLiking(false);
+    }
+}
+
   return (
     <article className="w-full overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm mb-5">
       {/* 1. Header */}
@@ -109,11 +137,16 @@ export default function PostCard({ post, refetchPosts }: Props) {
 
       {/* 5. Action buttons */}
       <div className="grid grid-cols-3 gap-1 border-t border-gray-200 p-1">
-        <button className="flex items-center justify-center gap-2 rounded-lg py-2 text-sm font-medium text-gray-600 transition-colors hover:bg-gray-100">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-            <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z" />
-          </svg>
-          Like
+        <button
+          type="button"
+          onClick={likesOnPost}
+          disabled={isLiking}
+          className={`flex items-center justify-center gap-2 rounded-lg py-2 text-sm font-medium transition-colors hover:bg-gray-100 disabled:opacity-50 ${
+            liked ? "text-red-500" : "text-gray-600"
+          }`}
+        >
+          {liked ? <FaHeart size={18} /> : <FaRegHeart size={18} />}
+          {isLiking ? "Loading..." : liked ? "Liked" : "Like"}
         </button>
         <button 
         onClick={()=>{

@@ -32,3 +32,17 @@ export async function GetUserPosts(token: string, userId : string) {
     )
     return data
 }  
+
+export async function LikeAndUnlikePost(token: string, postId: string) {
+    const { data } = await axios.put(
+        `${API_URL}/posts/${postId}/like`,
+        {},
+        {
+            headers: {
+                Authorization: `Bearer ${token}`
+            }
+        }
+    );
+
+    return data;
+}
