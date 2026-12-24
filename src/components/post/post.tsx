@@ -132,12 +132,16 @@ async function likesOnPost() {
             </Dropdown.Popover>
     </Dropdown>}
   </header>
-      {editPost && <EditPost postId={post._id} refetchPosts={refetchPosts} />}
-
-      {/* 2. Post text */}
-      <p className="px-4 pb-3 text-sm leading-relaxed text-gray-800">
-        {post.body}
-      </p>
+      {editPost ? (
+        <EditPost
+          postId={post._id}
+          text={post.body}
+          close={() => setEditPost(false)}
+          refetchPosts={refetchPosts}
+        />
+      ) : (
+        <p className="px-4 pb-3 text-sm text-gray-800">{post.body}</p>
+      )}
 
       {/* 3. Post image */}
       {post.image && (

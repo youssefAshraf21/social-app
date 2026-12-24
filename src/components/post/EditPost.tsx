@@ -8,12 +8,14 @@
 
     type Props = {
     postId: string;
+    text?: string;
+    close: () => void;
     refetchPosts?: () => void;
     };
 
-    export default function EditPost({ postId, refetchPosts }: Props) {
+    export default function EditPost({ postId, text, close, refetchPosts }: Props) {
     const { token } = useContext(tokenContext);
-    const [userTextInput, setUserTextInput] = useState("");
+    const [userTextInput, setUserTextInput] = useState(text || "");
     const [userImageInput, setUserImageInput] = useState<File>();
     const [loading, setLoading] = useState(false);
     const [showEmoji, setShowEmoji] = useState(false);
@@ -33,10 +35,8 @@
         setLoading(true);
         try {
         await UpdatePost(token, postId, formData);
-        setUserTextInput("");
-        setUserImageInput(undefined);
-        if (imageInput.current) imageInput.current.value = "";
         refetchPosts?.();
+        close();
         } catch (error) {
         if (isAxiosError(error)) console.log(error.response?.data);
         } finally {
@@ -98,24 +98,35 @@
             </button>
             </div>
 
+            <div className="ml-auto flex items-center gap-2">
             <button
-            type="button"
-            onClick={editPost}
-            disabled={loading || (!userTextInput.trim() && !userImageInput)}
-            className="ml-auto flex items-center gap-2 rounded-lg bg-blue-500 px-5 py-2 text-sm font-bold text-white transition-colors hover:bg-blue-600 disabled:cursor-not-allowed disabled:bg-blue-300"
+                type="button"
+                onClick={close}
+                disabled={loading}
+                className="rounded-lg px-4 py-2 text-sm font-semibold text-slate-600 hover:bg-slate-200 disabled:opacity-50"
             >
-            {loading ? (
-                <>
-                <Spinner size="sm" color="current" />
-                Saving...
-                </>
-            ) : (
-                <>
-                Save
-                <FiSend size={16} />
-                </>
-            )}
+                Cancel
             </button>
+
+            <button
+                type="button"
+                onClick={editPost}
+                disabled={loading || (!userTextInput.trim() && !userImageInput)}
+                className="flex items-center gap-2 rounded-lg bg-blue-500 px-5 py-2 text-sm font-bold text-white transition-colors hover:bg-blue-600 disabled:cursor-not-allowed disabled:bg-blue-300"
+            >
+                {loading ? (
+                <>
+                    <Spinner size="sm" color="current" />
+                    Saving...
+                </>
+                ) : (
+                <>
+                    Save
+                    <FiSend size={16} />
+                </>
+                )}
+            </button>
+            </div>
         </footer>
         </section>
     );
