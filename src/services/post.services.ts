@@ -46,3 +46,18 @@ export async function LikeAndUnlikePost(token: string, postId: string) {
 
     return data;
 }
+
+
+export async function CreateNewPost(token: string, formData: FormData) {
+    const { data } = await axios.post(
+        `${API_URL}/posts`,
+        formData,
+        {
+            headers: {
+                Authorization: `Bearer ${token}`
+            }
+        }
+    );
+
+    return data;
+}

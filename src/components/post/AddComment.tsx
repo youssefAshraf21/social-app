@@ -110,7 +110,6 @@ import EmojiPicker from 'emoji-picker-react';
                 <FiSmile size={18} />
                 </button>
             </div>
-
             {/* Send button */}
             <button
                 onClick={() => {

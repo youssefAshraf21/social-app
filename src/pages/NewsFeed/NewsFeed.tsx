@@ -35,7 +35,7 @@ export default function NewsFeed() {
           <Sidebar />
         </div>
         <div className="min-w-0 space-y-4 md:col-span-9 xl:col-span-7">
-          <CreatPost/>
+          <CreatPost refetchPosts={getPosts}/>
           {loading
             ? <PostSkeleton/>
             : posts.map((post) => <PostCard key={post._id} post={post} refetchPosts={getPosts}  />)}
