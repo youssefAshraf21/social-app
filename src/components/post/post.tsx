@@ -1,7 +1,7 @@
 import { Link } from "react-router";
 import type { Post } from "../../types/newsfeed";
 import { Button, Dropdown, Label } from "@heroui/react";
-import { FiMoreHorizontal } from "react-icons/fi";
+import { FiEdit, FiMoreHorizontal, FiTrash2 } from "react-icons/fi";
 import { CiBookmark } from "react-icons/ci";
 import { useContext, useState } from "react";
 import AddComment from "./AddComment";
@@ -9,6 +9,8 @@ import { LikeAndUnlikePost } from "../../services/post.services";
 import { tokenContext } from "../../context/AuthContext";
 import { isAxiosError } from "axios";
 import { FaHeart, FaRegHeart } from "react-icons/fa";
+import { userContext } from "../../context/UserContext";
+import EditPost from "./EditPost";
 
 
 type Props = {
@@ -20,8 +22,10 @@ type Props = {
 export default function PostCard({ post, refetchPosts }: Props) {
   const [click, setClick] = useState<boolean>(false)
   const {token} = useContext(tokenContext)
+  const { user } = useContext(userContext);
   const [isLiking, setIsLiking] = useState(false);
   const [liked, setLiked] = useState(false);
+  const[editPost , setEditPost] = useState<boolean>(false)
 
 
 async function likesOnPost() {
@@ -92,22 +96,43 @@ async function likesOnPost() {
 
     {/* Right side: three dots */}
  
-      <Dropdown>
-      <Button aria-label="More options" variant="secondary">
+    {user?._id == post.user._id && <Dropdown>
+    <Button aria-label="More options" variant="ghost">
         <FiMoreHorizontal size={20} />
-      </Button>
-      <Dropdown.Popover className="min-w-0 w-fit rounded-md">
+    </Button>
+
+    <Dropdown.Popover className="min-w-0 w-fit rounded-md">
         <Dropdown.Menu className="w-fit">
-          <Dropdown.Item id="new-file" textValue="Save post">
-            <Label className="flex items-center gap-2 whitespace-nowrap">
-              <CiBookmark />
-              Save Post
-            </Label>
-          </Dropdown.Item>
-        </Dropdown.Menu>
-      </Dropdown.Popover>
-    </Dropdown>
+
+            <Dropdown.Item id="save" textValue="Save Post">
+                <Label className="flex items-center gap-2 whitespace-nowrap">
+                    <CiBookmark />
+                    Save Post
+                </Label>
+            </Dropdown.Item>
+
+            <Dropdown.Item id="edit" textValue="Edit Post">
+                <button
+                onClick={()=>{setEditPost(!editPost)}}>
+                  <Label className="flex items-center gap-2 whitespace-nowrap">
+                    <FiEdit />
+                    Edit Post
+                </Label>
+                </button>
+            </Dropdown.Item>
+
+            <Dropdown.Item id="delete" textValue="Delete Post">
+                <Label className="flex items-center gap-2 whitespace-nowrap text-red-500">
+                    <FiTrash2 />
+                    Delete Post
+                </Label>
+            </Dropdown.Item>
+
+                </Dropdown.Menu>
+            </Dropdown.Popover>
+    </Dropdown>}
   </header>
+      {editPost && <EditPost postId={post._id} refetchPosts={refetchPosts} />}
 
       {/* 2. Post text */}
       <p className="px-4 pb-3 text-sm leading-relaxed text-gray-800">
@@ -134,6 +159,7 @@ async function likesOnPost() {
           <Link to={`/postdetails/${post._id}`} className="text-blue-600  font-semibold hover:text-blue-700 hover:underline transition-all duration-300 ">view details</Link>
         </span>
       </div>
+      
 
       {/* 5. Action buttons */}
       <div className="grid grid-cols-3 gap-1 border-t border-gray-200 p-1">
@@ -173,24 +199,26 @@ async function likesOnPost() {
       {post.topComment && 
         <section className="border-t border-gray-200 bg-gray-50 px-4 py-3">
   <div className="flex items-start gap-2.5">
-    <img
-      src={post.topComment.commentCreator.photo}
-      alt={post.topComment.commentCreator.name}
-      className="h-8 w-8 shrink-0 rounded-full object-cover"
-    />
+  <img
+    src={post.topComment.commentCreator.photo}
+    alt={post.topComment.commentCreator.name}
+    className="h-8 w-8 shrink-0 rounded-full object-cover"
+  />
 
+  <div className="flex min-w-0 flex-1 items-start gap-2">
     <div className="min-w-0 flex-1">
-      {/* Text bubble */}
+      {/* Comment bubble */}
       <div className="w-fit max-w-full rounded-2xl bg-gray-100 px-3 py-2">
         <h4 className="text-xs font-semibold text-gray-900">
           {post.topComment.commentCreator.name}
         </h4>
+
         <p className="wrap-break-word text-sm text-gray-700">
           {post.topComment.content}
         </p>
       </div>
 
-      {/* Comment image (only if it exists) */}
+      {/* Comment image */}
       {post.topComment.image && (
         <img
           src={post.topComment.image}
@@ -199,7 +227,37 @@ async function likesOnPost() {
         />
       )}
     </div>
+
+    {/* Dropdown */}
+    {user?._id == post.topComment.commentCreator._id && <Dropdown>
+      <Button
+        aria-label="More comment options"
+        variant="ghost"
+        className="h-7 min-w-7 p-1 text-gray-500 hover:bg-gray-100"
+      >
+        <FiMoreHorizontal size={18} />
+      </Button>
+
+      <Dropdown.Popover className="min-w-0 w-fit rounded-md">
+        <Dropdown.Menu className="w-fit">
+          <Dropdown.Item id="edit" textValue="Edit Comment">
+            <Label className="flex items-center gap-2 whitespace-nowrap">
+              <FiEdit />
+              Edit Comment
+            </Label>
+          </Dropdown.Item>
+
+          <Dropdown.Item id="delete" textValue="Delete Comment">
+            <Label className="flex items-center gap-2 whitespace-nowrap text-red-500">
+              <FiTrash2 />
+              Delete Comment
+            </Label>
+          </Dropdown.Item>
+        </Dropdown.Menu>
+      </Dropdown.Popover>
+    </Dropdown>}
   </div>
+</div>
 
   <Link
     to={`/postdetails/${post._id}`}

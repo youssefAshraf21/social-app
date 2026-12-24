@@ -61,3 +61,16 @@ export async function CreateNewPost(token: string, formData: FormData) {
 
     return data;
 }
+export async function UpdatePost(token: string, postId : string,formData: FormData) {
+    const { data } = await axios.put(
+        `${API_URL}/posts/${postId}`,
+        formData,
+        {
+            headers: {
+                Authorization: `Bearer ${token}`
+            }
+        }
+    );
+
+    return data;
+}
