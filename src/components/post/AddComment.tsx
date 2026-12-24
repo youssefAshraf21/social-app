@@ -6,6 +6,7 @@ import { useContext, useRef, useState } from 'react'
 import { tokenContext } from '../../context/AuthContext';
 import { Spinner } from '@heroui/react';
 import { userContext } from '../../context/UserContext';
+import EmojiPicker from 'emoji-picker-react';
 
     export default function AddComment({postId , refetchPosts}: {postId : string, refetchPosts : ()=> void}) {
         const {token} = useContext(tokenContext)
@@ -15,6 +16,7 @@ import { userContext } from '../../context/UserContext';
         const [userImageInput, setUserImageInput] = useState<File>()
         const [loading , setLoading] = useState<boolean>(false)
         const imageInput = useRef<HTMLInputElement>(null)
+        const [showEmoji , setShowEmoji] = useState<boolean>(false)
         
 
         function getImageUrl() {
@@ -74,6 +76,18 @@ import { userContext } from '../../context/UserContext';
             className="w-full bg-transparent text-sm text-slate-700 placeholder-slate-500 outline-none"
             />
 
+            {showEmoji && (
+                <div className="relative">
+                    <EmojiPicker
+                        onEmojiClick={(emojiData) => {
+                            setUserTextInput(userTextInput + emojiData.emoji);
+                            setShowEmoji(false);
+                        }}
+                        width="100%"
+                        height={350}
+                    />
+                </div>
+            )}
             <div className="mt-5 flex items-center justify-between">
             {/* Left actions */}
             <div className="flex items-center gap-4 text-slate-600">
@@ -88,7 +102,11 @@ import { userContext } from '../../context/UserContext';
                 />
                 <FiImage size={18} />
                 </button>
-                <button type="button" aria-label="Add emoji" className="hover:text-slate-800">
+                <button 
+                onClick={()=> {
+                    setShowEmoji(!showEmoji)
+                }}
+                type="button" aria-label="Add emoji" className="hover:text-slate-800">
                 <FiSmile size={18} />
                 </button>
             </div>
