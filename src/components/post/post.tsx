@@ -1,23 +1,20 @@
 import { Link } from "react-router";
 import type { Post } from "../../types/newsfeed";
-import { Button, Dropdown, Label } from "@heroui/react";
+import { AlertDialog, Button, Dropdown, Label } from "@heroui/react";
 import { FiEdit, FiMoreHorizontal, FiTrash2 } from "react-icons/fi";
 import { CiBookmark } from "react-icons/ci";
 import { useContext, useState } from "react";
 import AddComment from "./AddComment";
-import { LikeAndUnlikePost } from "../../services/post.services";
+import { DeletePost, LikeAndUnlikePost } from "../../services/post.services";
 import { tokenContext } from "../../context/AuthContext";
 import { isAxiosError } from "axios";
 import { FaHeart, FaRegHeart } from "react-icons/fa";
 import { userContext } from "../../context/UserContext";
 import EditPost from "./EditPost";
-
-
 type Props = {
     post: Post;
-    refetchPosts : () => {}
+    refetchPosts : () => void | Promise<void>;
 };
-
 
 export default function PostCard({ post, refetchPosts }: Props) {
   const [click, setClick] = useState<boolean>(false)
@@ -26,6 +23,8 @@ export default function PostCard({ post, refetchPosts }: Props) {
   const [isLiking, setIsLiking] = useState(false);
   const [liked, setLiked] = useState(false);
   const[editPost , setEditPost] = useState<boolean>(false)
+  const [showDeletePost , setShowDeletePost] = useState<boolean>(false)
+  const [isDeleting, setIsDeleting] = useState(false);
 
 
 async function likesOnPost() {
@@ -45,6 +44,22 @@ async function likesOnPost() {
     } finally {
         setIsLiking(false);
     }
+}
+
+
+async function deletePost(postId: string) {
+  if (!token || isDeleting) return;
+
+  setIsDeleting(true);
+  try {
+    await DeletePost(token, postId);
+    setShowDeletePost(false);
+    await refetchPosts();
+  } catch (error) {
+    console.log(isAxiosError(error) ? error.response?.data : error);
+  } finally {
+    setIsDeleting(false);
+  }
 }
 
   return (
@@ -95,7 +110,7 @@ async function likesOnPost() {
     </div>
 
     {/* Right side: three dots */}
- 
+
     {user?._id == post.user._id && <Dropdown>
     <Button aria-label="More options" variant="ghost">
         <FiMoreHorizontal size={20} />
@@ -121,10 +136,10 @@ async function likesOnPost() {
                 </button>
             </Dropdown.Item>
 
-            <Dropdown.Item id="delete" textValue="Delete Post">
+            <Dropdown.Item onAction={() => setShowDeletePost(true)} id="delete" textValue="Delete Post">
                 <Label className="flex items-center gap-2 whitespace-nowrap text-red-500">
-                    <FiTrash2 />
-                    Delete Post
+                      <FiTrash2 />
+                      Delete Post
                 </Label>
             </Dropdown.Item>
 
@@ -153,6 +168,38 @@ async function likesOnPost() {
           />
         </div>
       )}
+
+ <AlertDialog isOpen={showDeletePost} onOpenChange={setShowDeletePost}>
+      <AlertDialog.Backdrop>
+        <AlertDialog.Container>
+          <AlertDialog.Dialog className="sm:max-w-[400px]">
+            <AlertDialog.CloseTrigger />
+            <AlertDialog.Header>
+              <AlertDialog.Icon status="danger" />
+              <AlertDialog.Heading>Delete post permanently?</AlertDialog.Heading>
+            </AlertDialog.Header>
+            <AlertDialog.Body>
+              <p>
+                This will permanently delete this post. This action cannot be undone.
+              </p>
+            </AlertDialog.Body>
+            <AlertDialog.Footer>
+              <Button onPress={() => setShowDeletePost(false)} variant="tertiary">
+                Cancel
+              </Button>
+              <Button
+                onPress={() => deletePost(post._id)}
+                isDisabled={isDeleting}
+                variant="danger"
+              >
+                {isDeleting ? "Deleting..." : "Delete Post"}
+              </Button>
+            </AlertDialog.Footer>
+          </AlertDialog.Dialog>
+        </AlertDialog.Container>
+      </AlertDialog.Backdrop>
+    </AlertDialog>
+
 
       {/* 4. Counters */}
       <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 px-4 py-2 text-[11px] text-gray-500 sm:text-xs">

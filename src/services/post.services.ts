@@ -74,3 +74,15 @@ export async function UpdatePost(token: string, postId : string,formData: FormDa
 
     return data;
 }
+export async function DeletePost(token: string, postId : string) {
+    const { data } = await axios.delete(
+        `${API_URL}/posts/${postId}`,
+        {
+            headers: {
+                Authorization: `Bearer ${token}`
+            }
+        }
+    );
+
+    return data;
+}
