@@ -2,14 +2,17 @@ import { Button, Dropdown, Label, Tabs } from "@heroui/react"
 import logo from "../../assets/linkedin.png"
 import { IoHomeOutline, IoMenuOutline, IoNotificationsOutline, IoPersonOutline, IoSettings } from "react-icons/io5";
 import { useNavigate } from "react-router";
-import { useContext } from "react";
+import { useContext, useEffect, useState } from "react";
 import { tokenContext } from "../../context/AuthContext";
 import { userContext } from "../../context/UserContext";
+import { GetUnReadCount } from "../../services/notification";
 
 export default function Navbar() {
     const { user } = useContext(userContext);
     const {setToken} = useContext(tokenContext)
     const navigate = useNavigate();
+    const { token } = useContext(tokenContext);
+    const [count , setCount] = useState<number>()
 
 
     function logoutUser() {
@@ -18,7 +21,14 @@ export default function Navbar() {
         navigate("/auth/login")
     }
 
-
+    async function getUnRead() {
+        const {data} = await GetUnReadCount(token!)
+        const finalData = data.data.unreadCount
+        setCount(finalData)
+    }
+useEffect(()=>{
+    getUnRead()
+},[])
 return (
     <>
     <nav className="bg-white shadow-md">
@@ -58,11 +68,12 @@ return (
                             <Tabs.Tab
                                 id="reports"
                                 aria-label="Notifications"
-                                className="gap-1 font-bold text-gray-500 hover:bg-gray-100 hover:text-main data-[selected=true]:text-main transition-all"
+                                className=" relative gap-1 font-bold text-gray-500 hover:bg-gray-100 hover:text-main data-[selected=true]:text-main transition-all"
                                 onClick={() => navigate("/notifications")}
                             >
                                 <IoNotificationsOutline size={18} />
                                 <span className="sr-only text-sm sm:not-sr-only md:text-base">Notifications</span>
+                                {count === 0 ? "" : <span className="absolute right-1 top-0.5 z-10 flex h-4 min-w-4 items-center justify-center rounded-full bg-red-500 px-1 text-[10px] font-bold leading-none text-white ring-2 ring-white">{count}</span>  }
                                 <Tabs.Indicator />
                             </Tabs.Tab>
                         </Tabs.List>
