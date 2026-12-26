@@ -114,3 +114,25 @@ export async function GetSavedPosts(token: string) {
 
     return data;
 }
+
+
+export async function SharePost(
+    token: string,
+    postId: string,
+    body: string
+) {
+    const { data } = await axios.post(
+        `${API_URL}/posts/${postId}/share`,
+        {
+            body: body
+        },
+        {
+            headers: {
+                Authorization: `Bearer ${token}`,
+                "Content-Type": "application/json"
+            }
+        }
+    );
+
+    return data;
+}
