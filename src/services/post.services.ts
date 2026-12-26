@@ -86,3 +86,31 @@ export async function DeletePost(token: string, postId : string) {
 
     return data;
 }
+
+export async function SavePost(token: string, postId: string) {
+    const { data } = await axios.put(
+        `${API_URL}/posts/${postId}/bookmark`,
+        {},
+        {
+            headers: {
+                Authorization: `Bearer ${token}`
+            }
+        }
+    );
+
+    return data;
+}
+
+
+export async function GetSavedPosts(token: string) {
+    const { data } = await axios.get(
+        `${API_URL}/users/bookmarks`,
+        {
+            headers: {
+                Authorization: `Bearer ${token}`
+            }
+        }
+    );
+
+    return data;
+}

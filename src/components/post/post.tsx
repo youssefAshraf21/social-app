@@ -5,7 +5,7 @@ import { FiEdit, FiMoreHorizontal, FiTrash2 } from "react-icons/fi";
 import { CiBookmark } from "react-icons/ci";
 import { useContext, useState } from "react";
 import AddComment from "./AddComment";
-import { DeletePost, LikeAndUnlikePost } from "../../services/post.services";
+import { DeletePost, LikeAndUnlikePost, SavePost } from "../../services/post.services";
 import { tokenContext } from "../../context/AuthContext";
 import { isAxiosError } from "axios";
 import { FaHeart, FaRegHeart } from "react-icons/fa";
@@ -21,11 +21,13 @@ export default function PostCard({ post, refetchPosts }: Props) {
   const [click, setClick] = useState<boolean>(false)
   const {token} = useContext(tokenContext)
   const { user } = useContext(userContext);
-  const [isLiking, setIsLiking] = useState(false);
-  const [liked, setLiked] = useState(false);
+  const [isLiking, setIsLiking] = useState<boolean>(false);
+  const [liked, setLiked] = useState<boolean>(false);
   const[editPost , setEditPost] = useState<boolean>(false)
   const [showDeletePost , setShowDeletePost] = useState<boolean>(false)
-  const [isDeleting, setIsDeleting] = useState(false);
+  const [isDeleting, setIsDeleting] = useState<boolean>(false);
+  const [isSaving, setIsSaving] = useState<boolean>(false);
+
 
 
 async function likesOnPost() {
@@ -61,6 +63,26 @@ async function deletePost(postId: string) {
   } finally {
     setIsDeleting(false);
   }
+}
+
+
+async function savePost(postId: string) {
+    if (!token || isSaving) return;
+
+    setIsSaving(true);
+
+    try {
+        const data = await SavePost(token, postId);
+        console.log(data);
+
+        await refetchPosts();
+    } catch (error) {
+        if (isAxiosError(error)) {
+            console.log(error.response?.data);
+        }
+    } finally {
+        setIsSaving(false);
+    }
 }
 
   return (
@@ -110,43 +132,58 @@ async function deletePost(postId: string) {
       </div>
     </div>
 
+
     {/* Right side: three dots */}
+      <Dropdown>
+          <Button aria-label="More options" variant="ghost">
+              <FiMoreHorizontal size={20} />
+          </Button>
 
-    {user?._id == post.user._id && <Dropdown>
-    <Button aria-label="More options" variant="ghost">
-        <FiMoreHorizontal size={20} />
-    </Button>
+          <Dropdown.Popover className="min-w-0 w-fit rounded-md">
+              <Dropdown.Menu className="w-fit">
 
-    <Dropdown.Popover className="min-w-0 w-fit rounded-md">
-        <Dropdown.Menu className="w-fit">
+                  {/* Save Post - Available to everyone */}
+                  <Dropdown.Item
+                      onAction={() => savePost(post._id)}
+                      id="save"
+                      textValue="Save Post"
+                  >
+                      <Label className="flex items-center gap-2 whitespace-nowrap">
+                          <CiBookmark />
+                          Save Post
+                      </Label>
+                  </Dropdown.Item>
 
-            <Dropdown.Item id="save" textValue="Save Post">
-                <Label className="flex items-center gap-2 whitespace-nowrap">
-                    <CiBookmark />
-                    Save Post
-                </Label>
-            </Dropdown.Item>
+                  {/* Edit Post - Only the owner */}
+                  {user?._id === post.user._id && (
+                      <Dropdown.Item
+                          onAction={() => setEditPost(true)}
+                          id="edit"
+                          textValue="Edit Post"
+                      >
+                          <Label className="flex items-center gap-2 whitespace-nowrap">
+                              <FiEdit />
+                              Edit Post
+                          </Label>
+                      </Dropdown.Item>
+                  )}
 
-            <Dropdown.Item id="edit" textValue="Edit Post">
-                <button
-                onClick={()=>{setEditPost(!editPost)}}>
-                  <Label className="flex items-center gap-2 whitespace-nowrap">
-                    <FiEdit />
-                    Edit Post
-                </Label>
-                </button>
-            </Dropdown.Item>
-
-            <Dropdown.Item onAction={() => setShowDeletePost(true)} id="delete" textValue="Delete Post">
-                <Label className="flex items-center gap-2 whitespace-nowrap text-red-500">
-                      <FiTrash2 />
-                      Delete Post
-                </Label>
-            </Dropdown.Item>
-
-                </Dropdown.Menu>
-            </Dropdown.Popover>
-    </Dropdown>}
+                  {/* Delete Post - Only the owner */}
+                  {user?._id === post.user._id && (
+                      <Dropdown.Item
+                          onAction={() => setShowDeletePost(true)}
+                          id="delete"
+                          textValue="Delete Post"
+                      >
+                          <Label className="flex items-center gap-2 whitespace-nowrap text-red-500">
+                              <FiTrash2 />
+                              Delete Post
+                          </Label>
+                      </Dropdown.Item>
+                  )}
+              </Dropdown.Menu>
+          </Dropdown.Popover>
+      </Dropdown>
   </header>
       {editPost ? (
         <EditPost
