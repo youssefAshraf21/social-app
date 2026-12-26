@@ -1,7 +1,7 @@
 import { Button, Dropdown, Label, Tabs } from "@heroui/react"
 import logo from "../../assets/linkedin.png"
 import { IoHomeOutline, IoMenuOutline, IoNotificationsOutline, IoPersonOutline, IoSettings } from "react-icons/io5";
-import { useNavigate } from "react-router";
+import { useLocation, useNavigate } from "react-router";
 import { useContext, useEffect, useState } from "react";
 import { tokenContext } from "../../context/AuthContext";
 import { userContext } from "../../context/UserContext";
@@ -11,8 +11,9 @@ export default function Navbar() {
     const { user } = useContext(userContext);
     const {setToken} = useContext(tokenContext)
     const navigate = useNavigate();
+    const { pathname } = useLocation();
     const { token } = useContext(tokenContext);
-    const [count , setCount] = useState<number>()
+    const [count , setCount] = useState<number>(0)
 
 
     function logoutUser() {
@@ -21,14 +22,30 @@ export default function Navbar() {
         navigate("/auth/login")
     }
 
-    async function getUnRead() {
-        const {data} = await GetUnReadCount(token!)
-        const finalData = data.data.unreadCount
-        setCount(finalData)
-    }
-useEffect(()=>{
-    getUnRead()
-},[])
+    useEffect(() => {
+        if (!token) {
+            return
+        }
+
+        let isActive = true
+        const getUnRead = async () => {
+            const { data } = await GetUnReadCount(token)
+            if (isActive) {
+                setCount(data.data.unreadCount)
+            }
+        }
+        const refreshUnreadCount = () => {
+            void getUnRead()
+        }
+
+        refreshUnreadCount()
+        window.addEventListener("notifications-updated", refreshUnreadCount)
+
+        return () => {
+            isActive = false
+            window.removeEventListener("notifications-updated", refreshUnreadCount)
+        }
+    }, [token])
 return (
     <>
     <nav className="bg-white shadow-md">
@@ -40,11 +57,11 @@ return (
 
             {/* On mobile: goes to its own row below. On md and up: sits in the middle */}
             <div className="nav-links order-3 flex w-full min-w-0 justify-center md:order-0 md:w-auto">
-                <Tabs className="w-full max-w-full md:max-w-md">
+                <Tabs selectedKey={pathname} className="w-full max-w-full md:max-w-md">
                     <Tabs.ListContainer className="p-1">
                         <Tabs.List aria-label="Options" className="w-full min-w-0 justify-around">
                             <Tabs.Tab
-                                id="overview"
+                                id="/home"
                                 aria-label="Feed"
                                 className="gap-1 font-bold text-gray-500 hover:bg-gray-100 hover:text-main data-[selected=true]:text-main transition-all"
                                 onClick={() => navigate("/home")}
@@ -55,7 +72,7 @@ return (
                             </Tabs.Tab>
 
                             <Tabs.Tab
-                                id="analytics"
+                                id="/profile"
                                 aria-label="Profile"
                                 className="gap-1 font-bold text-gray-500 hover:bg-gray-100 hover:text-main data-[selected=true]:text-main transition-all"
                                 onClick={() => navigate("/profile")}
@@ -66,14 +83,14 @@ return (
                             </Tabs.Tab>
 
                             <Tabs.Tab
-                                id="reports"
+                                id="/notifications"
                                 aria-label="Notifications"
                                 className=" relative gap-1 font-bold text-gray-500 hover:bg-gray-100 hover:text-main data-[selected=true]:text-main transition-all"
                                 onClick={() => navigate("/notifications")}
                             >
                                 <IoNotificationsOutline size={18} />
                                 <span className="sr-only text-sm sm:not-sr-only md:text-base">Notifications</span>
-                                {count === 0 ? "" : <span className="absolute right-1 top-0.5 z-10 flex h-4 min-w-4 items-center justify-center rounded-full bg-red-500 px-1 text-[10px] font-bold leading-none text-white ring-2 ring-white">{count}</span>  }
+                                {token && count > 0 && <span className="absolute right-1 top-0.5 z-10 flex h-4 min-w-4 items-center justify-center rounded-full bg-red-500 px-1 text-[10px] font-bold leading-none text-white ring-2 ring-white">{count}</span>}
                                 <Tabs.Indicator />
                             </Tabs.Tab>
                         </Tabs.List>
@@ -92,7 +109,7 @@ return (
                     </Button>
                     <Dropdown.Popover>
                         <Dropdown.Menu>
-                        <Dropdown.Item id="new-file" textValue="New file">
+                        <Dropdown.Item onClick={()=>{navigate("/profile")}} id="new-file" textValue="New file">
                             <Label className="flex items-center gap-2">
                                 <IoPersonOutline size={18}/>
                                 Profile

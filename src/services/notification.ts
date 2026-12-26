@@ -20,11 +20,15 @@
     export async function MarkAllAsRead(
     token: string,
     ) {
-    return await axios.patch(`${API_URL}/notifications/read-all`, {
-        headers: {
-        Authorization: `Bearer ${token}`,
-        },
-    });
+    return await axios.patch(
+        `${API_URL}/notifications/read-all`,
+        {},
+        {
+            headers: {
+                Authorization: `Bearer ${token}`,
+            },
+        }
+    );
     }
 
     

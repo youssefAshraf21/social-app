@@ -28,6 +28,7 @@ export default function Notifications() {
 async function markedAll() {
   try {
     await MarkAllAsRead(token!);
+    window.dispatchEvent(new Event("notifications-updated"));
 
     // Refresh notifications after marking them as read
     await getNotification();

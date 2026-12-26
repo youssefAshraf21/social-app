@@ -22,30 +22,61 @@ export default function PostCard({ post, refetchPosts }: Props) {
   const {token} = useContext(tokenContext)
   const { user } = useContext(userContext);
   const [isLiking, setIsLiking] = useState<boolean>(false);
-  const [liked, setLiked] = useState<boolean>(false);
+  const [likeOverride, setLikeOverride] = useState<{
+    postId: string;
+    userId: string;
+    liked: boolean;
+    likesCount: number;
+  } | null>(null);
   const[editPost , setEditPost] = useState<boolean>(false)
   const [showDeletePost , setShowDeletePost] = useState<boolean>(false)
   const [isDeleting, setIsDeleting] = useState<boolean>(false);
   const [isSaving, setIsSaving] = useState<boolean>(false);
+  const currentLikeOverride = likeOverride?.postId === post._id && likeOverride.userId === user?._id
+    ? likeOverride
+    : null;
+  const liked = currentLikeOverride?.liked ?? Boolean(user?._id && post.likes.includes(user._id));
+  const likesCount = currentLikeOverride?.likesCount ?? post.likesCount;
 
 
 
 async function likesOnPost() {
-    if (!token || isLiking) return;
+    if (!token || !user?._id || isLiking) return;
 
+    const wasLiked = liked;
+    const previousLikesCount = likesCount;
+    const previousOverride = likeOverride;
+    setLikeOverride({
+        postId: post._id,
+        userId: user._id,
+        liked: !wasLiked,
+        likesCount: previousLikesCount + (wasLiked ? -1 : 1),
+    });
     setIsLiking(true);
 
     try {
         await LikeAndUnlikePost(token, post._id);
-        setLiked((prev) => !prev);
-        refetchPosts();
+    } catch (error) {
+        setLikeOverride(previousOverride);
+        if (isAxiosError(error)) {
+            console.log(error.response?.data);
+        } else {
+            console.log(error);
+        }
+        return;
+    } finally {
+        setIsLiking(false);
+    }
 
+    try {
+        await refetchPosts();
+        setLikeOverride(null);
     } catch (error) {
         if (isAxiosError(error)) {
             console.log(error.response?.data);
+        } else {
+            console.log(error);
         }
-    } finally {
-        setIsLiking(false);
     }
 }
 
@@ -239,7 +270,7 @@ async function savePost(postId: string) {
 
       {/* 4. Counters */}
       <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 px-4 py-2 text-[11px] text-gray-500 sm:text-xs">
-        <span className="shrink-0">{post.likesCount} likes</span>
+        <span className="shrink-0">{likesCount} likes</span>
         <span className="flex flex-wrap items-center justify-end gap-x-3 gap-y-1">
           <span>{post.commentsCount} comments</span>
           <span>{post.sharesCount} shares</span>
@@ -253,7 +284,7 @@ async function savePost(postId: string) {
         <button
           type="button"
           onClick={likesOnPost}
-          disabled={isLiking}
+          disabled={isLiking || !user?._id}
           className={`flex items-center justify-center gap-2 rounded-lg py-2 text-sm font-medium transition-colors hover:bg-gray-100 disabled:opacity-50 ${
             liked ? "text-red-500" : "text-gray-600"
           }`}

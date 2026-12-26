@@ -1,11 +1,11 @@
-import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
+import { createContext, useContext, useEffect, useState, type Dispatch, type ReactNode, type SetStateAction } from "react";
 import { tokenContext } from "./AuthContext";
 import type { User } from "../types/user";
 import { getUserProfile } from "../services/user.services";
 
 type UserContextType = {
   user: User | null;
-  setUser: (user: User | null) => void;
+  setUser: Dispatch<SetStateAction<User | null>>;
 };
 
 export const userContext = createContext<UserContextType>({

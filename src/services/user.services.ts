@@ -11,3 +11,16 @@ export async function getUserProfile(token: string) {
     )
     return data
 }  
+export async function FollowUser(token: string, userId: string) {
+    const { data } = await axios.put(
+        `${API_URL}/users/${userId}/follow`,
+        {},
+        {
+            headers: {
+                Authorization: `Bearer ${token}`
+            }
+        }
+    );
+
+    return data;
+}
