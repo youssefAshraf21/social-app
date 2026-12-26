@@ -14,3 +14,26 @@ export async function loginUser(formData : loginSchemaType) {
     )
     return data
 }
+
+
+export async function ChangePassword(
+    token: string,
+    password: string,
+    newPassword: string
+) {
+    const { data } = await axios.patch(
+        `${API_URL}/users/change-password`,
+        {
+            password: password,
+            newPassword: newPassword
+        },
+        {
+            headers: {
+                Authorization: `Bearer ${token}`,
+                "Content-Type": "application/json"
+            }
+        }
+    );
+
+    return data;
+}

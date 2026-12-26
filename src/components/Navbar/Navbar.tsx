@@ -115,7 +115,7 @@ return (
                                 Profile
                             </Label>
                         </Dropdown.Item>
-                        <Dropdown.Item id="copy-link" textValue="Copy link">
+                        <Dropdown.Item onClick={() => navigate("/setting")} id="copy-link" textValue="Copy link">
                             <Label className="flex items-center gap-2">
                                 <IoSettings size={18}/>
                                 settings
