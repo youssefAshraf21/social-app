@@ -32,7 +32,9 @@ export type SharedPost = {
 export type TopCommentType = {
     _id: string;
     content: string;
+    image?: string | null;
     commentCreator: {
+        _id: string;
         name: string;
         photo: string;
     };

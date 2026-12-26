@@ -107,7 +107,7 @@ export default function Setting() {
     return (
         <main className="min-h-[calc(100vh-56px)] bg-[#f1f2f6] px-4 py-6 sm:py-8">
 
-            <div className="mx-auto max-w-[630px] rounded-2xl border border-gray-200 bg-white p-5 shadow-sm sm:p-6">
+            <div className="mx-auto max-w-157.5 rounded-2xl border border-gray-200 bg-white p-5 shadow-sm sm:p-6">
 
                 {/* Header */}
                 <div className="mb-6 flex items-center gap-3">

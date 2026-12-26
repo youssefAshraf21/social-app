@@ -38,7 +38,6 @@ import AddComment from "../../components/post/AddComment";
     async function getComments() {
         try {
         const { data } = await getCommentPost(token!, postId!);
-        console.log(data.data.comments); // check this in the browser console
         setComments(data.data.comments);
         } catch (error) {
         if (isAxiosError(error)) {
@@ -69,7 +68,7 @@ import AddComment from "../../components/post/AddComment";
             </Link>
 
             <img
-                src={post?.image}
+                src={post?.image ?? undefined}
                 alt={post?.body}
                 className="h-full w-full object-contain"
             />
@@ -113,7 +112,7 @@ import AddComment from "../../components/post/AddComment";
             </header>
 
             {/* Post text */}
-            <p className="break-words px-4 pb-3 text-sm text-gray-800">{post?.body}</p>
+            <p className="wrap-break-word px-4 pb-3 text-sm text-gray-800">{post?.body}</p>
 
             {/* Counters */}
             <div className="flex items-center justify-between px-4 py-2 text-xs text-gray-500">
