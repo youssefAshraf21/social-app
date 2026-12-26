@@ -22,3 +22,61 @@ export async function createComment(token: string, postId : string , formData:Fo
     return data
 }  
 
+
+
+
+    export async function UpdateComment(
+    token: string,
+    postId: string,
+    commentId: string,
+    formData: FormData
+    ) {
+    const data = await axios.put(
+        `${API_URL}/posts/${postId}/comments/${commentId}`,
+        formData,
+        {
+        headers: {
+            Authorization: `Bearer ${token}`,
+        },
+        }
+    );
+
+    return data;
+    }
+
+    // Delete Comment
+    export async function DeleteComment(
+    token: string,
+    postId: string,
+    commentId: string
+    ) {
+    const data = await axios.delete(
+        `${API_URL}/posts/${postId}/comments/${commentId}`,
+        {
+        headers: {
+            Authorization: `Bearer ${token}`,
+        },
+        }
+    );
+
+    return data;
+    }
+
+    // Like / Unlike Comment
+    export async function LikeUnlikeComment(
+    token: string,
+    postId: string,
+    commentId: string
+    ) {
+    const data = await axios.put(
+        `${API_URL}/posts/${postId}/comments/${commentId}/like`,
+        {},
+        {
+        headers: {
+            Authorization: `Bearer ${token}`,
+        },
+        }
+    );
+
+    return data;
+    }

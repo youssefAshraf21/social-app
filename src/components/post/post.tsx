@@ -11,6 +11,7 @@ import { isAxiosError } from "axios";
 import { FaHeart, FaRegHeart } from "react-icons/fa";
 import { userContext } from "../../context/UserContext";
 import EditPost from "./EditPost";
+import TopComment from "./TopComment";
 type Props = {
     post: Post;
     refetchPosts : () => void | Promise<void>;
@@ -169,8 +170,7 @@ async function deletePost(postId: string) {
         </div>
       )}
 
- <AlertDialog isOpen={showDeletePost} onOpenChange={setShowDeletePost}>
-      <AlertDialog.Backdrop>
+ <AlertDialog.Backdrop isOpen={showDeletePost} onOpenChange={setShowDeletePost}>
         <AlertDialog.Container>
           <AlertDialog.Dialog className="sm:max-w-100">
             <AlertDialog.CloseTrigger />
@@ -198,7 +198,6 @@ async function deletePost(postId: string) {
           </AlertDialog.Dialog>
         </AlertDialog.Container>
       </AlertDialog.Backdrop>
-    </AlertDialog>
 
 
       {/* 4. Counters */}
@@ -247,77 +246,14 @@ async function deletePost(postId: string) {
       </div>
 
       {/* 6. Top comment */}
-      {post.topComment && 
-        <section className="border-t border-gray-200 bg-gray-50 px-4 py-3">
-  <div className="flex items-start gap-2.5">
-  <img
-    src={post.topComment.commentCreator.photo}
-    alt={post.topComment.commentCreator.name}
-    className="h-8 w-8 shrink-0 rounded-full object-cover"
+      {post.topComment && (
+  <TopComment
+    key={post.topComment._id}
+    postId={post._id}
+    comment={post.topComment}
+    refetchPosts={refetchPosts}
   />
-
-  <div className="flex min-w-0 flex-1 items-start gap-2">
-    <div className="min-w-0 flex-1">
-      {/* Comment bubble */}
-      <div className="w-fit max-w-full rounded-2xl bg-gray-100 px-3 py-2">
-        <h4 className="text-xs font-semibold text-gray-900">
-          {post.topComment.commentCreator.name}
-        </h4>
-
-        <p className="wrap-break-word text-sm text-gray-700">
-          {post.topComment.content}
-        </p>
-      </div>
-
-      {/* Comment image */}
-      {post.topComment.image && (
-        <img
-          src={post.topComment.image}
-          alt="Comment attachment"
-          className="mt-2 max-h-60 w-full max-w-xs rounded-xl border border-gray-200 object-cover"
-        />
-      )}
-    </div>
-
-    {/* Dropdown */}
-    {user?._id == post.topComment.commentCreator._id && <Dropdown>
-      <Button
-        aria-label="More comment options"
-        variant="ghost"
-        className="h-7 min-w-7 p-1 text-gray-500 hover:bg-gray-100"
-      >
-        <FiMoreHorizontal size={18} />
-      </Button>
-
-      <Dropdown.Popover className="min-w-0 w-fit rounded-md">
-        <Dropdown.Menu className="w-fit">
-          <Dropdown.Item id="edit" textValue="Edit Comment">
-            <Label className="flex items-center gap-2 whitespace-nowrap">
-              <FiEdit />
-              Edit Comment
-            </Label>
-          </Dropdown.Item>
-
-          <Dropdown.Item id="delete" textValue="Delete Comment">
-            <Label className="flex items-center gap-2 whitespace-nowrap text-red-500">
-              <FiTrash2 />
-              Delete Comment
-            </Label>
-          </Dropdown.Item>
-        </Dropdown.Menu>
-      </Dropdown.Popover>
-    </Dropdown>}
-  </div>
-</div>
-
-  <Link
-    to={`/postdetails/${post._id}`}
-    className="mt-3 inline-block text-sm font-medium text-main hover:text-gray-900 hover:underline"
-  >
-    View all comments
-  </Link>
-</section>
-      } 
+)}
       {click && <AddComment postId={post._id} refetchPosts={refetchPosts}/>}
     </article>
   );
