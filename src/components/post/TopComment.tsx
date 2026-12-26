@@ -12,10 +12,11 @@
     type Props = {
     postId: string;
     comment: NonNullable<Post["topComment"]>;
-    refetchPosts: () => void | Promise<void>;
+    onCommentUpdated: (content: string) => void;
+    onCommentDeleted: () => void;
     };
 
-    export default function TopComment({ postId, comment, refetchPosts }: Props) {
+    export default function TopComment({ postId, comment, onCommentUpdated, onCommentDeleted }: Props) {
     const { token } = useContext(tokenContext);
     const { user } = useContext(userContext);
     const [isEditing, setIsEditing] = useState(false);
@@ -39,7 +40,7 @@
         const formData = new FormData();
         formData.append("content", text.trim());
         await UpdateComment(token, postId, comment._id, formData);
-        await refetchPosts();
+        onCommentUpdated(text.trim());
         setIsEditing(false);
         } catch (error) {
         console.log(isAxiosError(error) ? error.response?.data : error);
@@ -55,7 +56,7 @@
         try {
         await DeleteComment(token, postId, comment._id);
         setShowDelete(false);
-        await refetchPosts();
+        onCommentDeleted();
         } catch (error) {
         console.log(isAxiosError(error) ? error.response?.data : error);
         } finally {

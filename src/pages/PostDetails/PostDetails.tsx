@@ -191,9 +191,9 @@ import AddComment from "../../components/post/AddComment";
             {/* Comment input */}
 <AddComment
   postId={postId!}
-  refetchPosts={() => {
-    getComments();
-    getPostDetails();
+  onCommentAdded={() => {
+    void getComments();
+    void getPostDetails();
   }}
 />
         </aside>

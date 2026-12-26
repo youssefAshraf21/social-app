@@ -8,7 +8,7 @@ import { Spinner } from '@heroui/react';
 import { userContext } from '../../context/UserContext';
 import EmojiPicker from 'emoji-picker-react';
 
-    export default function AddComment({postId , refetchPosts}: {postId : string, refetchPosts : ()=> void}) {
+    export default function AddComment({postId, onCommentAdded}: {postId: string, onCommentAdded: () => void}) {
         const {token} = useContext(tokenContext)
         const { user } = useContext(userContext);
 
@@ -39,7 +39,7 @@ import EmojiPicker from 'emoji-picker-react';
                 if(data.success) {
                     setUserTextInput("")
                     setUserImageInput(undefined)
-                    refetchPosts()
+                    onCommentAdded()
                 }
             } catch (error) {
                 if(isAxiosError(error))

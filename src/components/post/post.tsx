@@ -30,6 +30,9 @@ export default function PostCard({ post, refetchPosts }: Props) {
     const { user } = useContext(userContext);
 
     const [isLiking, setIsLiking] = useState<boolean>(false);
+    const [commentsCountOverride, setCommentsCountOverride] = useState<number | null>(null);
+    const [sharesCountOverride, setSharesCountOverride] = useState<number | null>(null);
+    const [topCommentOverride, setTopCommentOverride] = useState<Post["topComment"] | undefined>(undefined);
     const [likeOverride, setLikeOverride] = useState<{
         postId: string;
         userId: string;
@@ -57,6 +60,9 @@ export default function PostCard({ post, refetchPosts }: Props) {
         Boolean(user?._id && post.likes.includes(user._id));
 
     const likesCount = currentLikeOverride?.likesCount ?? post.likesCount;
+    const commentsCount = commentsCountOverride ?? post.commentsCount;
+    const sharesCount = sharesCountOverride ?? post.sharesCount;
+    const topComment = topCommentOverride === undefined ? post.topComment : topCommentOverride;
 
     // Get the original post when this post is a shared post
     const originalPost =
@@ -94,16 +100,6 @@ export default function PostCard({ post, refetchPosts }: Props) {
             setIsLiking(false);
         }
 
-        try {
-            await refetchPosts();
-            setLikeOverride(null);
-        } catch (error) {
-            if (isAxiosError(error)) {
-                console.log(error.response?.data);
-            } else {
-                console.log(error);
-            }
-        }
     }
 
     async function deletePost(postId: string) {
@@ -155,8 +151,7 @@ export default function PostCard({ post, refetchPosts }: Props) {
 
             setShowSharePost(false);
             setShareText("");
-
-            await refetchPosts();
+            setSharesCountOverride(sharesCount + 1);
         } catch (error) {
             if (isAxiosError(error)) {
                 console.log(error.response?.data);
@@ -391,8 +386,8 @@ export default function PostCard({ post, refetchPosts }: Props) {
                 <span className="shrink-0">{likesCount} likes</span>
 
                 <span className="flex flex-wrap items-center justify-end gap-x-3 gap-y-1">
-                    <span>{post.commentsCount} comments</span>
-                    <span>{post.sharesCount} shares</span>
+                    <span>{commentsCount} comments</span>
+                    <span>{sharesCount} shares</span>
 
                     <Link
                         to={`/postdetails/${post._id}`}
@@ -568,19 +563,25 @@ export default function PostCard({ post, refetchPosts }: Props) {
             )}
 
             {/* 9. Top comment */}
-            {post.topComment && (
+            {topComment && (
                 <TopComment
-                    key={post.topComment._id}
+                    key={topComment._id}
                     postId={post._id}
-                    comment={post.topComment}
-                    refetchPosts={refetchPosts}
+                    comment={topComment}
+                    onCommentUpdated={(content) => {
+                        setTopCommentOverride({ ...topComment, content });
+                    }}
+                    onCommentDeleted={() => {
+                        setCommentsCountOverride(Math.max(commentsCount - 1, 0));
+                        setTopCommentOverride(null);
+                    }}
                 />
             )}
 
             {click && (
                 <AddComment
                     postId={post._id}
-                    refetchPosts={refetchPosts}
+                    onCommentAdded={() => setCommentsCountOverride(commentsCount + 1)}
                 />
             )}
 
