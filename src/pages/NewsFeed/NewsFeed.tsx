@@ -134,48 +134,50 @@ export default function NewsFeed() {
     }
 
     return (
-        <main className="container mx-auto mt-4 w-full px-3 sm:px-4">
-            <div className="grid grid-cols-1 gap-4 md:grid-cols-12">
+         <main className="container mx-auto mt-4 w-full px-3 sm:px-4">
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-12">
 
-                <div className="min-w-0 md:col-span-3 xl:col-span-2">
-                    <Sidebar active={active} setActive={selectView} />
-                </div>
-
-                <div className="min-w-0 space-y-4 md:col-span-9 xl:col-span-7">
-                    {(active === "feed" || active === "community") && (
-                        <CreatPost refetchPosts={getPosts} />
-                    )}
-
-                    {loading ? (
-                        <PostSkeleton />
-                    ) : error ? (
-                        <p role="alert" className="py-6 text-center text-red-600">
-                            {error}
-                        </p>
-                    ) : posts.length === 0 ? (
-                        <p className="py-6 text-center text-gray-500">
-                            {active === "feed" ? "No posts from people you follow yet."
-                                : active === "myPosts" ? "You haven't posted anything yet."
-                                    : active === "community" ? "There are no community posts yet."
-                                        : "You haven't saved any posts yet."}
-                        </p>
-                    ) : (
-                        posts.map((post) => (
-                            <PostCard
-                                key={post._id}
-                                post={post}
-                                refetchPosts={getPosts}
-                            />
-                        ))
-                    )}
-
-                </div>
-
-                <div className="min-w-0 py-3 md:col-span-12 xl:col-span-3">
-                    <SuggestedSidebar />
-                </div>
-
+            {/* Left Sidebar */}
+            <div className="min-w-0 md:col-span-3 xl:col-span-2">
+                <Sidebar active={active} setActive={selectView} />
             </div>
-        </main>
+
+            {/* Posts */}
+            <div className="min-w-0 space-y-4 md:col-span-9 xl:col-span-7">
+                {(active === "feed" || active === "community") && (
+                    <CreatPost refetchPosts={getPosts} />
+                )}
+
+                {loading ? (
+                    <PostSkeleton />
+                ) : error ? (
+                    <p role="alert" className="py-6 text-center text-red-600">
+                        {error}
+                    </p>
+                ) : posts.length === 0 ? (
+                    <p className="py-6 text-center text-gray-500">
+                        {active === "feed" ? "No posts from people you follow yet."
+                            : active === "myPosts" ? "You haven't posted anything yet."
+                                : active === "community" ? "There are no community posts yet."
+                                    : "You haven't saved any posts yet."}
+                    </p>
+                ) : (
+                    posts.map((post) => (
+                        <PostCard
+                            key={post._id}
+                            post={post}
+                            refetchPosts={getPosts}
+                        />
+                    ))
+                )}
+            </div>
+                
+            {/* Suggested Friends */}
+            <div className="relative z-10 block w-full min-w-0 md:col-span-12 xl:col-span-3">
+                <SuggestedSidebar />
+            </div>
+
+        </div>
+    </main>
     );
 }
