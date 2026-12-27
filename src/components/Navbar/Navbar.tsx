@@ -8,7 +8,7 @@ import {
     IoPersonOutline,
     IoSettings
 } from "react-icons/io5";
-import { useLocation, useNavigate } from "react-router";
+import {  useLocation, useNavigate } from "react-router";
 import { useContext, useEffect, useState } from "react";
 import { tokenContext } from "../../context/AuthContext";
 import { userContext } from "../../context/UserContext";
@@ -73,10 +73,16 @@ export default function Navbar() {
 
                     {/* Logo */}
                     <div
-                        onClick={() => navigate("/home")}
+                        onClick={() => {
+                                navigate("/home");
+                                window.scrollTo({
+                                top: 0,
+                                behavior: "smooth"
+                            });
+                        }}
                         className="flex cursor-pointer items-center gap-1.5"
-                    >
-                        <img
+                        >
+                            <img
                             src={logo}
                             alt="Route Posts"
                             className="h-10 w-10 object-contain sm:h-12 sm:w-12"
@@ -86,6 +92,7 @@ export default function Navbar() {
                             Route Posts
                         </h2>
                     </div>
+                    
 
                     {/* Desktop Navigation */}
                     <div className="hidden md:block">
