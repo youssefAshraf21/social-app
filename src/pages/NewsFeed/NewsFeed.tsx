@@ -17,37 +17,36 @@ import CreatPost from "../../components/post/CreatPost";
 
 type FeedView = "feed" | "myPosts" | "community" | "saved";
 
+
 async function fetchPosts(view: FeedView, token: string, userId?: string): Promise<Post[]> {
     let result: unknown;
-    switch (view) {
-        case "feed": {
-            const response = await GetFollowingFeed(token);
-            result = response.data.posts;
-            break;
-        }
-        case "myPosts": {
-            if (!userId) return [];
-            const response = await GetUserPosts(token, userId);
-            result = response.data.data.posts;
-            break;
-        }
-        case "community": {
-            const response = await GetAllPost(token);
-            result = response.data.data.posts;
-            break;
-        }
-        case "saved": {
-            const response = await GetSavedPosts(token);
-            result = response.data.bookmarks ?? response.data.posts;
-            break;
-        }
+
+    if (view === "feed") {
+        const response = await GetFollowingFeed(token);
+        result = response.data.posts;
+
+    } else if (view === "myPosts") {
+        if (!userId) return [];
+
+        const response = await GetUserPosts(token, userId);
+        result = response.data.data.posts;
+
+    } else if (view === "community") {
+        const response = await GetAllPost(token);
+        result = response.data.data.posts;
+
+    } else if (view === "saved") {
+        const response = await GetSavedPosts(token);
+        result = response.data.bookmarks ?? response.data.posts;
     }
 
     if (!Array.isArray(result)) {
         throw new Error(`The ${view} posts response was invalid.`);
     }
+
     return result as Post[];
 }
+
 
 export default function NewsFeed() {
     const [posts, setPosts] = useState<Post[]>([]);
@@ -91,6 +90,7 @@ export default function NewsFeed() {
     }
 
     useEffect(() => {
+        // console.log(posts)
         const currentRequestId = ++requestId.current;
         if (!token) return;
         const authToken = token;

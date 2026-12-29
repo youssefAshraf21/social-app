@@ -10,6 +10,7 @@ export async function GetAllPost(token: string) {
     }
     )
     return data
+    
 }   
 
 export async function GetSinglePost(token: string, postId : string) {
