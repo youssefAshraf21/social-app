@@ -1,18 +1,23 @@
 import axios from "axios";
 const API_URL = import.meta.env.VITE_API_BASE_URL
 
-export async function GetAllPost(token: string) {
-    const data = await axios.get(`${API_URL}/posts`,
-        {
-            headers: {
-        Authorization: `Bearer ${token}`
+export async function GetAllPost(
+    token: string,
+    page: number,
+    limit: number
+) {
+    const data = await axios.get(`${API_URL}/posts`, {
+        headers: {
+            Authorization: `Bearer ${token}`
+        },
+        params: {
+            page: page,
+            limit: limit
         }
-    }
-    )
-    return data
-    
-}   
+    });
 
+    return data;
+}
 export async function GetSinglePost(token: string, postId : string) {
     const data = await axios.get(`${API_URL}/posts/${postId}`,
         {
@@ -23,16 +28,24 @@ export async function GetSinglePost(token: string, postId : string) {
     )
     return data
 }  
-export async function GetUserPosts(token: string, userId : string) {
-    const data = await axios.get(`${API_URL}/users/${userId}/posts`,
-        {
-            headers: {
-        Authorization: `Bearer ${token}`
+export async function GetUserPosts(
+    token: string,
+    userId: string,
+    page: number,
+    limit: number
+) {
+    const data = await axios.get(`${API_URL}/users/${userId}/posts`, {
+        headers: {
+            Authorization: `Bearer ${token}`
+        },
+        params: {
+            page: page,
+            limit: limit
         }
-    }
-    )
-    return data
-}  
+    });
+
+    return data;
+}
 
 export async function LikeAndUnlikePost(token: string, postId: string) {
     const { data } = await axios.put(
@@ -103,10 +116,18 @@ export async function SavePost(token: string, postId: string) {
 }
 
 
-export async function GetSavedPosts(token: string) {
+export async function GetSavedPosts(
+    token: string,
+    page: number,
+    limit: number
+) {
     const { data } = await axios.get(
         `${API_URL}/users/bookmarks`,
         {
+            params: {
+                page,
+                limit
+            },
             headers: {
                 Authorization: `Bearer ${token}`
             }
@@ -140,11 +161,16 @@ export async function SharePost(
 
 
 
-export async function GetFollowingFeed(token: string) {
+export async function GetFollowingFeed(
+    token: string,
+    page: number,
+    limit: number
+) {
     const { data } = await axios.get(`${API_URL}/posts/feed`, {
         params: {
             only: "following",
-            limit: 10
+            page,
+            limit
         },
         headers: {
             Authorization: `Bearer ${token}`
